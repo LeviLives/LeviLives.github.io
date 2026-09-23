@@ -1,5 +1,19 @@
-# LeviLives.github.io
+# Levi Guo — Portfolio
 
-I created this website with the help of two YouTube tutorials. They can be found below: 
-<br> https://youtu.be/0YFrGy_mzjY (Creating the website with HTML, JS, CSS and some google sheet extensions) 
-<br> https://www.youtube.com/watch?v=qZsgPgGdOzQ (How to host personal website on GitHub)
+Employer-facing engineering portfolio for [levilives.github.io](https://levilives.github.io/).
+
+The site is a lightweight static build using semantic HTML, responsive CSS, and a small amount of JavaScript. It currently highlights Levi's verified STM32 hardware test and control platform, measured validation results, and selected Queen's engineering experience.
+
+## Local preview
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:4173`.
+
+## Content status
+
+- STM32 project claims and measurements are grounded in the public project repository.
+- The older resume PDF remains in the repository for reference but is intentionally not linked from the site until it is updated.
+- Additional experience dates, project media, and a current resume still need confirmation.
