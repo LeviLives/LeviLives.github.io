@@ -1,265 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Levi Guo</title>
-<link rel="stylesheet" href="stylePersonnal.css">
-<script src="https://kit.fontawesome.com/7e43640e6b.js" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Levi Guo is a Queen's Engineering Physics student building embedded hardware, firmware, and test systems.">
+    <meta name="theme-color" content="#0b1018">
+    <meta property="og:title" content="Levi Guo | Embedded Hardware & Firmware">
+    <meta property="og:description" content="Embedded hardware, firmware, measurement, and validation projects by Levi Guo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://levilives.github.io/">
+    <meta property="og:image" content="https://levilives.github.io/mosfet_bringup.jpg">
+    <title>Levi Guo | Embedded Hardware & Firmware</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="stylePersonnal.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-<div id="header">
-<div class="container">
-    <nav>
-        <img src="IMG_3386_cropped.jpg" alt="logo" class="logo">
-        <ul id="sidemenu">
-            <li><a href="#header">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <i class="fas fa-solid fa-xmark" onclick="closemenu()"></i>
-        </ul>
-        <i class="fas fa-solid fa-bars" onclick="openmenu()"></i>
-    </nav>
-    <div id="header-text" class="header-text">
-        <h1>Hello! <br> I'm <span>Levi</span> Guo </h1>
-        <p>Queen's First year Engineering Student</p>
-    </div>
-</div>
-</div>
-<!-------------about---------->
-<div id="about">
-<div class="container">
-    <div class="row">
-        <div class="about-col-1">
-            <img src="Screenshot 2024-12-28 185151.png" alt="Levi">
-        </div>
-        <div class="about-col-2">
-            <h1 class="sub-title"> About Me</h1>
-            <p>Hi! I'm Levi. Thanks for viewing my website :)
-            This is not fully updated and some contents will change. 
-            I grew up in both Northern and Southern China. Sometimes I miss the food >:D
-            <br><br>
-            I'm an art/STEM kid, and I am especially interested in anatomy, portraits, Chemistry and Electronics. I believe that your interests really comes from the 
-                people around you. If they are encouraging and can mentor you, their interests becomes yours. 
-            <br><br>
-            I like indie rock/pop and classical music. If you know how to play instruments or produce music, I look up to you. 
-            <br><br>
-            Throughout university (only been a couple of months), I've joined multiple design teams, attended competitions, made projects and connected with 
-            like minded people! You can learn more from contents below. Thanks for viewing this website! 
-            </p>
-            
-            <div class="tab-title">
-                <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                <p class="tab-links" onclick="opentab('education')">Education</p>
-                <p class="tab-links" onclick="opentab ('interests')">Interests</p>
-            </div>
-            <div class="tab-contents active-tab" id="skills">
-                <ul>
-                    <li><span>UI/UX</span><br>Designing Web/App interfaces</li>
-                    <li><span>CAD</span><br>SolidWorks modeling</li>
-                    <li><span>Food</span><br>Food Food Food</li>
-                </ul>
-            </div>
-            <div class="tab-contents" id="experience">
-                <ul>
-                    <li><span>2024</span><br>Formula One design team</li>
-                    <li><span>2022</span><br>Freelance Artist</li>
-                    <li><span>2006</span><br>Professional baby</li>
-                </ul>
-            </div>
-            <div class="tab-contents" id="education">
-                <ul>
-                    <li><span>2024-2025</span><br>Queen's Smith Engineering</li>
-                    <li><span>2022-2024</span><br>Iroquois Ridge High School</li>
-                    <li><span>2006</span><br>Womb</li>
-                </ul>
-            </div>
-            <div class="tab-contents" id="interests">
-                <ul>
-                    <li><span>Visual Arts</span><br>Sketching and painting</li>
-                    <li><span>Sports</span><br>Badminton pingpong basketball soccer</li>
-                    <li><span>Coding</span><br>Starting</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-<!-------------services--------------->
-<div id="services">
-<div class="container">
-    <h1 class="sub-title">Services</h1>
-    <div class="services-list">
-        <div>
-            <i class="fa-solid fa-crop-simple"></i>
-            <h2>Web Design</h2>
-            <p>I can design beautiful and responsive websites that look great on all devices.</p>
-            <a href="#">Learn More</a>
-        </div>
-        <div>
-            <i class="fa-solid fa-code"></i>
-            <h2>Coding</h2>
-            <p>I click on keyboard and make magic</p>
-            <a href="#">Learn More</a>
-        </div>
-        <div>
-            <i class="fa-solid fa-toolbox"></i>
-            <h2>Engineering</h2>
-            <p>I design functional and usful stuff</p>
-            <a href="#">Learn More</a>
-        </div>
-    </div>
-</div>
-</div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-------------portfolio--------------->
-<div id="portfolio">
-<div class="container">
-    <h1 class="sub-title">Portfolio</h1>
-    <div class="work-list">
-        <div class="work">
-            <img src="Screenshot 2024-12-28 185151.png">
-            <div class="layer">
-                <h3>Water Filter APSC 101</h3>
-                <p>Drinkable</p>
-                <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-            </div>
-        </div>
-        <div class="work">
-            <img src="Screenshot 2024-12-28 185151.png">
-            <div class="layer">
-                <h3>Weather Mapping APSC 103</h3>
-                <p>Heat and air</p>
-                <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-            </div>
-        </div>
-        <div class="work">
-            <img src="Screenshot 2024-12-28 185151.png">
-            <div class="layer">
-                <h3>Personal Website</h3>
-                <p>This</p>
-                <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-            </div>
-        </div>
-    </div>
-    <a href="#" class="btn">See More</a>
-</div>
+    <header class="site-header">
+        <div class="shell nav-shell">
+            <a class="brand" href="#top" aria-label="Levi Guo, home">
+                <span class="brand-mark" aria-hidden="true">LG</span>
+                <span>Levi Guo</span>
+            </a>
 
-<!-------------contact--------------->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">Contact</h1>
-                <p><i class="fa-regular fa-paper-plane"></i> LeviGuo741@gmail.com</p>
-                <p>Mississauga, ON</p>
-                <div class="social-icons">
-                    <a href="https://github.com/LeviLives" target="_blank"><i class="fa-brands fa-square-github"></i></a>
-                    <a href="https://www.linkedin.com/in/levi-guo741/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                    
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <span class="sr-only">Open navigation</span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#about">About</a>
+                <a class="nav-contact" href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" id="top">
+            <div class="shell hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="status-dot"></span> Engineering Physics · Electrical Option</p>
+                    <h1>I build embedded systems from circuit bring-up to measured validation.</h1>
+                    <p class="hero-summary">
+                        I’m Levi Guo, a Queen’s University student focused on embedded hardware,
+                        firmware, validation, and test automation.
+                    </p>
+                    <p class="availability">Seeking a May 2027 internship</p>
+                    <div class="hero-actions" aria-label="Featured links">
+                        <a class="button button-primary" href="#featured-project">View featured project</a>
+                        <a class="button button-secondary" href="https://github.com/LeviLives" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
-                <a href="Levi-Guo-Resume (1).pdf" download class="btn btn2">Download Resume</a>
+
+                <aside class="system-card" aria-label="Featured system overview">
+                    <div class="system-card-header">
+                        <span>PLATFORM / 01</span>
+                        <span class="verified"><span class="status-dot"></span> VERIFIED PROTOTYPE</span>
+                    </div>
+                    <h2>STM32 Hardware Test &amp; Control Platform</h2>
+                    <ol class="signal-flow" aria-label="System signal path">
+                        <li><span>01</span><strong>Computer</strong><small>Serial commands</small></li>
+                        <li><span>02</span><strong>STM32F446</strong><small>UART + PWM firmware</small></li>
+                        <li><span>03</span><strong>MOSFET stage</strong><small>External load control</small></li>
+                        <li><span>04</span><strong>Validation</strong><small>DMM + recorded evidence</small></li>
+                    </ol>
+                    <div class="system-readout">
+                        <div><strong>5</strong><span>PWM points measured</span></div>
+                        <div><strong>115200</strong><span>UART baud</span></div>
+                        <div><strong>9.38 mA</strong><span>Measured LED current</span></div>
+                    </div>
+                </aside>
             </div>
-            <div class="contact-right">
-                <form name="submit-to-google-sheet">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message (Optional)"></textarea>
-                    <br>
-                    <button type="submit" class="btn btn2">Send Message</button>
-                </form>
-                <span id="msg"> </span>
+        </section>
+
+        <div class="proof-strip" aria-label="Core capabilities">
+            <div class="shell proof-list">
+                <span>STM32</span>
+                <span>Embedded C</span>
+                <span>Hardware PWM</span>
+                <span>UART</span>
+                <span>MOSFET switching</span>
+                <span>Measured validation</span>
             </div>
         </div>
-    </div>
-    <div class="copyright">
-        <div class="container">
-            <p>&copy; 2025 Levi Guo <i class="fa-solid fa-fire"></i> <br> Made referencing YouTube tutorial found <a href="https://youtu.be/0YFrGy_mzjY" target="_blank">here</a></p>
+
+        <section class="section" id="work">
+            <div class="shell">
+                <div class="section-heading">
+                    <p class="section-index">01 / FEATURED WORK</p>
+                    <div>
+                        <h2>Engineering that can be inspected.</h2>
+                        <p>I document the circuit, firmware, measurements, limitations, and debugging—not only the final demo.</p>
+                    </div>
+                </div>
+
+                <article class="project" id="featured-project">
+                    <div class="project-intro">
+                        <div>
+                            <p class="project-kicker">Personal engineering project · 2026</p>
+                            <h3>Embedded Hardware Test &amp; Control Platform</h3>
+                        </div>
+                        <span class="project-state">GPIO · PWM · UART verified</span>
+                    </div>
+
+                    <div class="project-media-grid">
+                        <figure class="project-photo">
+                            <img src="mosfet_bringup.jpg" alt="STM32 Nucleo board connected to a breadboard MOSFET and LED load">
+                            <figcaption>NUCLEO-F446RE, 2N7000 low-side switch, externally powered LED load, and gate pulldown.</figcaption>
+                        </figure>
+                        <figure class="terminal-photo">
+                            <img src="2026-09-22_uart_terminal.png" alt="Terminal showing accepted and rejected UART responses from the STM32">
+                            <figcaption>Recorded UART responses for status, PWM control, malformed commands, and range errors.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="project-content-grid">
+                        <div class="project-story">
+                            <h4>The engineering problem</h4>
+                            <p>
+                                Build a small but complete control-and-test platform where a 3.3 V
+                                microcontroller can safely command an externally powered load, change
+                                output while running, and preserve credible validation evidence.
+                            </p>
+
+                            <h4>What I built</h4>
+                            <ul class="check-list">
+                                <li>Configured STM32 GPIO, TIM2 hardware PWM, and USART2 in CubeMX/CubeIDE.</li>
+                                <li>Wired and brought up the MOSFET load stage with a gate resistor, pulldown, and common ground.</li>
+                                <li>Wrote modular C for load control, stored command state, serial parsing, and input rejection.</li>
+                                <li>Measured the circuit and five PWM settings, then documented the test procedure and limitations.</li>
+                            </ul>
+                        </div>
+
+                        <div class="measurement-panel">
+                            <p class="panel-label">RECORDED RESULTS</p>
+                            <dl>
+                                <div><dt>External supply</dt><dd>4.99 V</dd></div>
+                                <div><dt>MOSFET V<sub>DS</sub>, ON</dt><dd>0.04 V</dd></div>
+                                <div><dt>LED branch current</dt><dd>9.38 mA</dd></div>
+                                <div><dt>PWM output range</dt><dd>0–3.28 V avg.</dd></div>
+                            </dl>
+                            <p class="measurement-note">
+                                TIM2 is configured for nominal 1 kHz PWM. Frequency and edge timing have not yet been oscilloscope-verified.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="results-table-wrap">
+                        <table>
+                            <caption>PB10 PWM validation using a digital multimeter</caption>
+                            <thead>
+                                <tr><th scope="col">Command</th><th scope="col">Expected average</th><th scope="col">Measured average</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">0%</th><td>0.00 V</td><td>0.00 V</td></tr>
+                                <tr><th scope="row">25%</th><td>0.82 V</td><td>0.82 V</td></tr>
+                                <tr><th scope="row">50%</th><td>1.64 V</td><td>1.64 V</td></tr>
+                                <tr><th scope="row">75%</th><td>2.46 V</td><td>2.46 V</td></tr>
+                                <tr><th scope="row">100%</th><td>3.28 V</td><td>3.28 V</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="tag-list" aria-label="Project technologies">
+                            <span>STM32F446RE</span><span>C</span><span>STM32 HAL</span><span>TIM2</span><span>USART2</span><span>Git</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4" target="_blank" rel="noopener noreferrer">Demo video <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md" target="_blank" rel="noopener noreferrer">Validation report <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-muted" id="experience">
+            <div class="shell">
+                <div class="section-heading">
+                    <p class="section-index">02 / EXPERIENCE</p>
+                    <div>
+                        <h2>Additional engineering work.</h2>
+                        <p>Selected work beyond the featured embedded project, spanning product design, student teams, and engineering documentation.</p>
+                    </div>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="experience-card">
+                        <span class="card-number">01</span>
+                        <p class="card-type">Design project</p>
+                        <h3>Water Pre-Filtration System</h3>
+                        <p>Designed a dispensing assembly in SolidWorks and helped construct the mounts, tubing, and sand-filter prototype for an APSC 101 team project.</p>
+                    </article>
+                    <article class="experience-card">
+                        <span class="card-number">02</span>
+                        <p class="card-type">Student teams</p>
+                        <h3>Queen’s Engineering Teams</h3>
+                        <p>Contributed to connector research, electrical documentation, engineering notebooks, and CAD onboarding across VEX Robotics and Queen’s Racing.</p>
+                    </article>
+                    <article class="experience-card">
+                        <span class="card-number">03</span>
+                        <p class="card-type">Engineering communication</p>
+                        <h3>Documentation &amp; Review</h3>
+                        <p>Created a Typst engineering-notebook template and reviewed operating procedures supporting Queen’s engineering design teams.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <div class="shell">
+                <div class="section-heading">
+                    <p class="section-index">03 / CAPABILITIES</p>
+                    <div>
+                        <h2>Tools tied to work I can explain.</h2>
+                        <p>The focus is practical application: configuring, building, debugging, measuring, and documenting.</p>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <article>
+                        <p>01</p>
+                        <h3>Embedded firmware</h3>
+                        <ul><li>C</li><li>STM32 HAL</li><li>GPIO</li><li>Timers &amp; PWM</li><li>UART</li></ul>
+                    </article>
+                    <article>
+                        <p>02</p>
+                        <h3>Hardware &amp; test</h3>
+                        <ul><li>MOSFET switching</li><li>Breadboard bring-up</li><li>DMM measurement</li><li>Test planning</li><li>Validation reporting</li></ul>
+                    </article>
+                    <article>
+                        <p>03</p>
+                        <h3>Engineering tools</h3>
+                        <ul><li>STM32CubeIDE</li><li>STM32CubeMX</li><li>Git &amp; GitHub</li><li>SolidWorks</li><li>KiCad &amp; LTspice</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div class="shell about-grid">
+                <div class="about-photo-wrap">
+                    <img src="levi-guo-portrait.png" alt="Portrait of Levi Guo" class="about-photo">
+                    <span class="photo-label">Levi Guo · Queen’s University</span>
+                </div>
+                <div class="about-copy">
+                    <p class="section-index">04 / ABOUT</p>
+                    <h2>Curious about the whole engineering loop.</h2>
+                    <p>
+                        I’m an Engineering Physics student in the Electrical Option at Queen’s University.
+                        I’m most interested in work that crosses electrical hardware, embedded C,
+                        measurement, and test automation.
+                    </p>
+                    <p>
+                        I like taking a system from its first electrical checks through debugging and
+                        documented validation—not stopping when the code merely compiles. Outside
+                        engineering, I draw portraits and enjoy music production.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="shell contact-grid">
+                <div>
+                    <p class="section-index">05 / CONTACT</p>
+                    <h2>Let’s talk about embedded systems and hardware validation.</h2>
+                </div>
+                <div class="contact-actions">
+                    <a class="button button-primary" href="mailto:leviguo741@gmail.com">Email Levi</a>
+                    <a href="https://www.linkedin.com/in/levi-guo741/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/LeviLives" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <p>© <span id="current-year">2026</span> Levi Guo</p>
+            <p>Built with semantic HTML, CSS, and a small amount of JavaScript.</p>
         </div>
-    </div>
-</div>
-
-
-<script>
-
-// Open close tab for about me section
-var tablinks = document.getElementsByClassName('tab-links');
-var tabcontents = document.getElementsByClassName('tab-contents');
-function opentab(tabname){
-    for(tablink of tablinks){
-        tablink.classList.remove('active-link');
-    }
-    for(tabcontent of tabcontents){
-        tabcontent.classList.remove('active-tab');
-    }
-    event.currentTarget.classList.add('active-link');
-    document.getElementById(tabname).classList.add('active-tab');
-}
-
-//Scroll fade for header and any other elements with class fade-on-scroll
-window.addEventListener('scroll', function() {
-    var headerText = document.getElementById('header-text');
-    var scrollPosition = window.scrollY;
-    var windowHeight = window.innerHeight;
-    var opacity = 1 - (scrollPosition / (windowHeight / 3)); // Adjust the divisor to control the speed of opacity change
-    if (opacity < 0) opacity = 0; // Ensure opacity doesn't go below 0
-    headerText.style.opacity = opacity;
-
-    var elements = document.querySelectorAll('.fade-on-scroll');
-    var scrollPosition = window.scrollY;
-    var windowHeight = window.innerHeight;
-
-    elements.forEach(function(element) {
-        var elementTop = element.getBoundingClientRect().top;
-        var elementHeight = element.offsetHeight;
-        var elementMidpoint = elementTop + (elementHeight / 2);
-
-        // Calculate opacity based on element's position relative to the middle of the viewport
-        var opacity = 1;
-        if (elementMidpoint < windowHeight / 2) {
-            opacity = 1 - ((windowHeight / 2 - elementMidpoint) / (windowHeight));
-        }
-        if (opacity < 0) opacity = 0; // Ensure opacity doesn't go below 0
-        element.style.opacity = opacity;
-    });
-});
-
-
-// Open close side menu
-var sidemenu = document.getElementById("sidemenu");
-
-function openmenu(){
-    sidemenu.style.right = "0";
-}
-function closemenu(){
-    sidemenu.style.right = "-200px";
-}
-
-</script>
-<script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbyqFpclKbmeKGWXtvsDsivaP2Q383-dTKDrL3XZckZwwPQc-eqRXB75CK2U8DTyamC1/exec'
-    const form = document.forms['submit-to-google-sheet']
-    const msg = document.getElementById('msg')
-  
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => {
-            msg.innerHTML = "Thank you for your engagement <i class='fa-regular fa-heart'></i>"
-            setTimeout(function(){ 
-                msg.innerHTML = "" 
-            }, 5000);
-            form.reset();
-        })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-
+    </footer>
 </body>
 </html>
