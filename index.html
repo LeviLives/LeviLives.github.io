@@ -1,295 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Levi Guo is a Queen's Engineering Physics student building embedded hardware, firmware, and test systems.">
-    <meta name="theme-color" content="#0b1018">
-    <meta property="og:title" content="Levi Guo | Embedded Hardware & Firmware">
-    <meta property="og:description" content="Embedded hardware, firmware, measurement, and validation projects by Levi Guo.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://levilives.github.io/">
-    <meta property="og:image" content="https://levilives.github.io/mosfet_bringup.jpg">
-    <title>Levi Guo | Embedded Hardware & Firmware</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="stylePersonnal.css">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levi Guo | Digital hardware, RISC-V, embedded</title>
+<meta name="description" content="Levi Guo: Engineering Physics student at Queen's University designing and verifying digital hardware: a RISC-V CPU in SystemVerilog, embedded firmware, and iOS apps.">
+<script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
-
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<main id="top">
 
-    <header class="site-header">
-        <div class="shell nav-shell">
-            <a class="brand" href="#top" aria-label="Levi Guo, home">
-                <span class="brand-mark" aria-hidden="true">LG</span>
-                <span>Levi Guo</span>
-            </a>
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div>
+    <h1>Levi Guo</h1>
+    <p class="lead">I design and verify digital hardware, from a RISC-V CPU in SystemVerilog to embedded firmware on real boards. I also ship iOS apps.</p>
+    <span class="seeking">Engineering Physics (Electrical), Queen's · Seeking a May 2027 16-month internship: RTL design, design verification, FPGA, embedded</span>
+    <div class="actions">
+      <a class="btn primary" href="Levi_Guo_Resume.pdf" download>Download resume (PDF)</a>
+      <a class="btn" href="https://github.com/LeviLives">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/levi-guo741/">LinkedIn</a>
+      <a class="btn" href="mailto:leviguo741@gmail.com">Email</a>
+    </div>
+  </div>
+  <img class="portrait" src="levi-guo-portrait.png" alt="Portrait of Levi Guo">
+</header>
 
-            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-                <span class="sr-only">Open navigation</span>
-                <span></span>
-                <span></span>
-            </button>
+<!-- ============ 01 QRV ============ -->
+<h2 id="qrv">Featured 01 · RISC-V CPU</h2>
+<article class="card">
+  <div class="project-head">
+    <div>
+      <div class="eyebrow">Personal project · Nov 2026 – present</div>
+      <h3>QRV: a RISC-V CPU in SystemVerilog</h3>
+    </div>
+    <!-- CI badge: updates itself from GitHub Actions -->
+    <a href="https://github.com/LeviLives/qrv/actions"><img src="https://github.com/LeviLives/qrv/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
+  </div>
+  <ul class="tags"><li>SystemVerilog</li><li>RV32I</li><li>cocotb</li><li>Verilator</li><li>Python</li><li>GitHub Actions</li></ul>
 
-            <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-                <a href="#work">Work</a>
-                <a href="#experience">Experience</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About</a>
-                <a class="nav-contact" href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+  <p>A single-cycle RV32I core that runs all 37 base instructions. What I care about most is how it's checked: every instruction the core finishes is compared, in lockstep, against a separate Python instruction-set simulator. The two must agree on the PC, the register written and its value, and every store.</p>
 
-    <main id="main-content">
-        <section class="hero" id="top">
-            <div class="shell hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow"><span class="status-dot"></span> Engineering Physics · Electrical Option</p>
-                    <h1>I build embedded systems from circuit bring-up to measured validation.</h1>
-                    <p class="hero-summary">
-                        I’m Levi Guo, a Queen’s University student focused on embedded hardware,
-                        firmware, validation, and test automation.
-                    </p>
-                    <p class="availability">Seeking a May 2027 internship</p>
-                    <div class="hero-actions" aria-label="Featured links">
-                        <a class="button button-primary" href="#featured-project">View featured project</a>
-                        <a class="button button-secondary" href="https://github.com/LeviLives" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                    </div>
-                </div>
+  <div class="stats">
+    <div class="stat"><b>37</b><span>RV32I instructions</span></div>
+    <div class="stat"><b>25 × 400</b><span>random programs × instructions per run</span></div>
+    <div class="stat"><b>Every commit</b><span>tests run in CI</span></div>
+    <div class="stat"><b>Caught</b><span>a deliberate bug, at the exact instruction</span></div>
+  </div>
 
-                <aside class="system-card" aria-label="Featured system overview">
-                    <div class="system-card-header">
-                        <span>PLATFORM / 01</span>
-                        <span class="verified"><span class="status-dot"></span> VERIFIED PROTOTYPE</span>
-                    </div>
-                    <h2>STM32 Hardware Test &amp; Control Platform</h2>
-                    <ol class="signal-flow" aria-label="System signal path">
-                        <li><span>01</span><strong>Computer</strong><small>Serial commands</small></li>
-                        <li><span>02</span><strong>STM32F446</strong><small>UART + PWM firmware</small></li>
-                        <li><span>03</span><strong>MOSFET stage</strong><small>External load control</small></li>
-                        <li><span>04</span><strong>Validation</strong><small>DMM + recorded evidence</small></li>
-                    </ol>
-                    <div class="system-readout">
-                        <div><strong>5</strong><span>PWM points measured</span></div>
-                        <div><strong>115200</strong><span>UART baud</span></div>
-                        <div><strong>9.38 mA</strong><span>Measured LED current</span></div>
-                    </div>
-                </aside>
-            </div>
-        </section>
+  <div class="two-col">
+    <!-- PLACEHOLDER: datapath diagram. Export the README's datapath diagram as qrv-datapath.png, then replace this div with:
+         <figure><img src="qrv-datapath.png" alt="QRV single-cycle datapath"><figcaption>...</figcaption></figure> -->
+    <div class="placeholder"><strong>Datapath diagram</strong>PC → instruction memory → decoder → registers → ALU → data memory → write-back<br><code>qrv-datapath.png</code></div>
+    <!-- PLACEHOLDER: test-bench diagram -->
+    <div class="placeholder"><strong>Test-bench diagram</strong>CPU trace port ⇄ cocotb ⇄ Python reference model<br><code>qrv-testbench.png</code></div>
+  </div>
+  <!-- PLACEHOLDER: waveform screenshot from `make WAVES=1` (open in GTKWave or Surfer) -->
+  <div class="placeholder"><strong>Waveform screenshot</strong>A few instructions running, from <code>make WAVES=1</code><br><code>qrv-waves.png</code></div>
 
-        <div class="proof-strip" aria-label="Core capabilities">
-            <div class="shell proof-list">
-                <span>STM32</span>
-                <span>Embedded C</span>
-                <span>Hardware PWM</span>
-                <span>UART</span>
-                <span>MOSFET switching</span>
-                <span>Measured validation</span>
-            </div>
-        </div>
+  <h4>Status</h4>
+  <ul class="status">
+    <li><span class="pill done">Done</span><span>Single-cycle core, all 37 RV32I instructions, RVFI-style trace port</span></li>
+    <li><span class="pill done">Done</span><span>Lockstep testing against a Python model: directed tests + constrained-random programs, CI on every commit</span></li>
+    <li><span class="pill done">Done</span><span>Mutation check: a broken arithmetic shift was caught at the exact failing instruction</span></li>
+    <li><span class="pill next">Next</span><span>5-stage pipeline: I'm designing the forwarding and hazard units myself</span></li>
+    <li><span class="pill later">Later</span><span>Official <code>riscv-tests</code>, then running it on an FPGA board</span></li>
+  </ul>
 
-        <section class="section" id="work">
-            <div class="shell">
-                <div class="section-heading">
-                    <p class="section-index">01 / FEATURED WORK</p>
-                    <div>
-                        <h2>Engineering that can be inspected.</h2>
-                        <p>I document the circuit, firmware, measurements, limitations, and debugging—not only the final demo.</p>
-                    </div>
-                </div>
+  <div class="callout"><strong>How this was built.</strong> I used AI tools to get the first version running fast. I'm now rewriting each block myself and designing the pipeline's hazard logic, verified by the same test bench.</div>
 
-                <article class="project" id="featured-project">
-                    <div class="project-intro">
-                        <div>
-                            <p class="project-kicker">Personal engineering project · 2026</p>
-                            <h3>Embedded Hardware Test &amp; Control Platform</h3>
-                        </div>
-                        <span class="project-state">GPIO · PWM · UART verified</span>
-                    </div>
+  <div class="links">
+    <a class="btn" href="https://github.com/LeviLives/qrv">Repository</a>
+    <!-- PLACEHOLDER: demo video link (a 1-minute screen recording of `make` passing + the waveform) -->
+    <a class="btn" href="#" aria-disabled="true" title="Add your demo link">Demo video (coming soon)</a>
+  </div>
+</article>
 
-                    <div class="project-media-grid">
-                        <figure class="project-photo">
-                            <img src="mosfet_bringup.jpg" alt="STM32 Nucleo board connected to a breadboard MOSFET and LED load">
-                            <figcaption>NUCLEO-F446RE, 2N7000 low-side switch, externally powered LED load, and gate pulldown.</figcaption>
-                        </figure>
-                        <figure class="terminal-photo">
-                            <img src="2026-09-22_uart_terminal.png" alt="Terminal showing accepted and rejected UART responses from the STM32">
-                            <figcaption>Recorded UART responses for status, PWM control, malformed commands, and range errors.</figcaption>
-                        </figure>
-                    </div>
+<!-- ============ 02 STM32 ============ -->
+<h2 id="stm32">Featured 02 · Embedded hardware</h2>
+<article class="card">
+  <div class="eyebrow">Personal project · Sep 2026 – present · verified prototype</div>
+  <h3>STM32 hardware test and control platform</h3>
+  <ul class="tags"><li>STM32F446RE</li><li>Embedded C</li><li>STM32 HAL</li><li>PWM</li><li>UART</li><li>MOSFET switching</li></ul>
+  <p>A small but complete control-and-test platform: a 3.3 V microcontroller safely drives an externally powered load, changes its output while running over a serial command line, and keeps credible validation evidence.</p>
 
-                    <div class="project-content-grid">
-                        <div class="project-story">
-                            <h4>The engineering problem</h4>
-                            <p>
-                                Build a small but complete control-and-test platform where a 3.3 V
-                                microcontroller can safely command an externally powered load, change
-                                output while running, and preserve credible validation evidence.
-                            </p>
+  <div class="stats">
+    <div class="stat"><b>0.04 V</b><span>MOSFET on-state drop</span></div>
+    <div class="stat"><b>9.38 mA</b><span>measured load current</span></div>
+    <div class="stat"><b>115200</b><span>UART baud</span></div>
+    <div class="stat"><b>5 / 5</b><span>PWM points matched</span></div>
+  </div>
 
-                            <h4>What I built</h4>
-                            <ul class="check-list">
-                                <li>Configured STM32 GPIO, TIM2 hardware PWM, and USART2 in CubeMX/CubeIDE.</li>
-                                <li>Wired and brought up the MOSFET load stage with a gate resistor, pulldown, and common ground.</li>
-                                <li>Wrote modular C for load control, stored command state, serial parsing, and input rejection.</li>
-                                <li>Measured the circuit and five PWM settings, then documented the test procedure and limitations.</li>
-                            </ul>
-                        </div>
+  <div class="two-col">
+    <figure><img src="mosfet_bringup.jpg" alt="NUCLEO-F446RE with a 2N7000 low-side MOSFET switch driving an LED load" loading="lazy"><figcaption>NUCLEO-F446RE, 2N7000 low-side switch, externally powered LED load.</figcaption></figure>
+    <figure><img src="2026-09-22_uart_terminal.png" alt="UART terminal showing status, PWM commands and rejected malformed input" loading="lazy"><figcaption>UART commands, including rejected malformed and out-of-range input.</figcaption></figure>
+  </div>
 
-                        <div class="measurement-panel">
-                            <p class="panel-label">RECORDED RESULTS</p>
-                            <dl>
-                                <div><dt>External supply</dt><dd>4.99 V</dd></div>
-                                <div><dt>MOSFET V<sub>DS</sub>, ON</dt><dd>0.04 V</dd></div>
-                                <div><dt>LED branch current</dt><dd>9.38 mA</dd></div>
-                                <div><dt>PWM output range</dt><dd>0–3.28 V avg.</dd></div>
-                            </dl>
-                            <p class="measurement-note">
-                                TIM2 is configured for nominal 1 kHz PWM. Frequency and edge timing have not yet been oscilloscope-verified.
-                            </p>
-                        </div>
-                    </div>
+  <table>
+    <thead><tr><th>PWM command</th><th>Expected average</th><th>Measured average</th></tr></thead>
+    <tbody>
+      <tr><td>0%</td><td>0.00 V</td><td>0.00 V</td></tr>
+      <tr><td>25%</td><td>0.82 V</td><td>0.82 V</td></tr>
+      <tr><td>50%</td><td>1.64 V</td><td>1.64 V</td></tr>
+      <tr><td>75%</td><td>2.46 V</td><td>2.46 V</td></tr>
+      <tr><td>100%</td><td>3.28 V</td><td>3.28 V</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Known limitation: TIM2 is set for a nominal 1 kHz, but the frequency and edges haven't been checked on an oscilloscope yet.</p>
+  <!-- PLACEHOLDER: oscilloscope capture once you measure the 1 kHz PWM in a lab -->
+  <div class="placeholder"><strong>Oscilloscope capture (to do)</strong>1 kHz PWM at 25 / 50 / 75%<br><code>stm32-scope.png</code></div>
 
-                    <div class="results-table-wrap">
-                        <table>
-                            <caption>PB10 PWM validation using a digital multimeter</caption>
-                            <thead>
-                                <tr><th scope="col">Command</th><th scope="col">Expected average</th><th scope="col">Measured average</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><th scope="row">0%</th><td>0.00 V</td><td>0.00 V</td></tr>
-                                <tr><th scope="row">25%</th><td>0.82 V</td><td>0.82 V</td></tr>
-                                <tr><th scope="row">50%</th><td>1.64 V</td><td>1.64 V</td></tr>
-                                <tr><th scope="row">75%</th><td>2.46 V</td><td>2.46 V</td></tr>
-                                <tr><th scope="row">100%</th><td>3.28 V</td><td>3.28 V</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
+  <div class="links">
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform">Repository</a>
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4">Demo video</a>
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md">Validation report</a>
+  </div>
+</article>
 
-                    <div class="project-footer">
-                        <div class="tag-list" aria-label="Project technologies">
-                            <span>STM32F446RE</span><span>C</span><span>STM32 HAL</span><span>TIM2</span><span>USART2</span><span>Git</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
-                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4" target="_blank" rel="noopener noreferrer">Demo video <span aria-hidden="true">↗</span></a>
-                            <a href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md" target="_blank" rel="noopener noreferrer">Validation report <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
+<!-- ============ 03 SpeckLog ============ -->
+<h2 id="specklog">03 · iOS app</h2>
+<article class="card">
+  <div class="title-row">
+    <img class="app-icon" src="specklog-app-icon.png" alt="SpeckLog app icon">
+    <div>
+      <div class="eyebrow">Solo-built iOS app · 2026</div>
+      <h3>SpeckLog</h3>
+    </div>
+  </div>
+  <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>iCloud sync</li><li>iPhone + iPad</li></ul>
+  <p>A private daily photo journal for your skin. I designed, built, tested and shipped it alone: the app, its sync, the public website and its support pages, in light and dark mode. This site borrows its look.</p>
+  <!-- App Store screenshots (version 1.0). Swap in newer ones from the SpeckLog repo's AppStore/screenshots when 1.1 is live. -->
+  <div class="phone-row">
+    <figure><img src="img/specklog-1.png" alt="SpeckLog journal screen" loading="lazy"><figcaption>Journal</figcaption></figure>
+    <figure><img src="img/specklog-2.png" alt="SpeckLog marking spots on a photo" loading="lazy"><figcaption>Marking spots</figcaption></figure>
+    <figure><img src="img/specklog-3.png" alt="SpeckLog daily check-in" loading="lazy"><figcaption>Check-in</figcaption></figure>
+  </div>
+  <div class="links">
+    <a class="btn" href="https://specklog.com">specklog.com</a>
+    <!-- PLACEHOLDER: App Store link + badge once you have the URL -->
+    <a class="btn" href="#" aria-disabled="true" title="Add the App Store link">App Store (link coming)</a>
+  </div>
+</article>
 
-        <section class="section section-muted" id="experience">
-            <div class="shell">
-                <div class="section-heading">
-                    <p class="section-index">02 / EXPERIENCE</p>
-                    <div>
-                        <h2>Additional engineering work.</h2>
-                        <p>Selected work beyond the featured embedded project, spanning product design, student teams, and engineering documentation.</p>
-                    </div>
-                </div>
+<!-- ============ 04 Cruise Control ============ -->
+<h2 id="cruise">04 · Apple Watch app</h2>
+<article class="card">
+  <div class="title-row">
+    <!-- PLACEHOLDER: Cruise Control app icon (cruise-control-icon.png) -->
+    <div class="placeholder app-icon" style="min-height:64px;padding:4px;font-size:11px">icon</div>
+    <div>
+      <div class="eyebrow">In development · 2026 · working name</div>
+      <h3>Cruise Control</h3>
+    </div>
+  </div>
+  <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>watchOS</li><li>HealthKit</li><li>Watch Connectivity</li></ul>
+  <p>A workout timer for Apple Watch and iPhone. The watch counts down every rep and rest with haptic cues, so you never look at your wrist mid-set. Routines are edited on either device and stay in sync.</p>
+  <!-- Simulator screenshots with sample data; each has a light and a dark version that follows the site theme. -->
+  <div class="phone-row">
+    <figure><img class="only-light" src="img/cruise-workout-light.png?v=2" alt="Cruise Control workout screen on iPhone" loading="lazy"><img class="only-dark" src="img/cruise-workout-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: workout</figcaption></figure>
+    <figure><img class="only-light" src="img/cruise-progress-light.png?v=2" alt="Cruise Control progress overview with stat tiles" loading="lazy"><img class="only-dark" src="img/cruise-progress-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: progress</figcaption></figure>
+    <figure><img class="only-light watch" src="img/cruise-watch-light.png?v=2" alt="Cruise Control timer on Apple Watch" loading="lazy"><img class="only-dark watch" src="img/cruise-watch-dark.png?v=2" alt="" loading="lazy"><figcaption>Apple Watch: timer</figcaption></figure>
+  </div>
+  <!-- PLACEHOLDER: a short demo video of a real workout on the watch (cruise-demo.mp4) -->
+  <div class="placeholder"><strong>Demo video</strong>A real set on the watch, with the haptic cues<br><code>cruise-demo.mp4</code></div>
+</article>
 
-                <div class="experience-grid">
-                    <article class="experience-card">
-                        <span class="card-number">01</span>
-                        <p class="card-type">Design project</p>
-                        <h3>Water Pre-Filtration System</h3>
-                        <p>Designed a dispensing assembly in SolidWorks and helped construct the mounts, tubing, and sand-filter prototype for an APSC 101 team project.</p>
-                    </article>
-                    <article class="experience-card">
-                        <span class="card-number">02</span>
-                        <p class="card-type">Student teams</p>
-                        <h3>Queen’s Engineering Teams</h3>
-                        <p>Contributed to connector research, electrical documentation, engineering notebooks, and CAD onboarding across VEX Robotics and Queen’s Racing.</p>
-                    </article>
-                    <article class="experience-card">
-                        <span class="card-number">03</span>
-                        <p class="card-type">Engineering communication</p>
-                        <h3>Documentation &amp; Review</h3>
-                        <p>Created a Typst engineering-notebook template and reviewed operating procedures supporting Queen’s engineering design teams.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+<!-- ============ More projects ============ -->
+<h2 id="more">More projects</h2>
+<div class="grid">
+  <article class="card">
+    <div class="eyebrow">Team of 6 · Jan – Apr 2025</div>
+    <h3>Wildfire weather station</h3>
+    <p>ESP32-S3 prototype sensing temperature, humidity and air quality every 2 seconds, with wireless updates under 200 ms. I coordinated the work breakdown; we hit all four milestones.</p>
+    <!-- PLACEHOLDER: photo of the prototype (wildfire.jpg) -->
+    <div class="placeholder"><strong>Photo</strong><code>wildfire.jpg</code></div>
+  </article>
+  <article class="card">
+    <div class="eyebrow">APSC 101 design project</div>
+    <h3>Water pre-filtration system</h3>
+    <p>Designed the dispensing assembly in SolidWorks and helped build the mounts, tubing and sand-filter prototype.</p>
+    <div class="placeholder"><strong>Photo or CAD render</strong><code>filtration.jpg</code></div>
+  </article>
+  <article class="card">
+    <div class="eyebrow">Student teams</div>
+    <h3>Queen's engineering teams</h3>
+    <p>Electrical work on VEX Robotics (power team lead) and Queen's Racing: connector research, wiring standards, electrical documentation and CAD onboarding.</p>
+    <div class="placeholder"><strong>Team photo</strong><code>teams.jpg</code></div>
+  </article>
+</div>
 
-        <section class="section" id="skills">
-            <div class="shell">
-                <div class="section-heading">
-                    <p class="section-index">03 / CAPABILITIES</p>
-                    <div>
-                        <h2>Tools tied to work I can explain.</h2>
-                        <p>The focus is practical application: configuring, building, debugging, measuring, and documenting.</p>
-                    </div>
-                </div>
+<!-- ============ Experience ============ -->
+<h2 id="experience">Experience</h2>
+<section class="card">
+  <div class="entry">
+    <div class="row-head"><h3>Electronics Engineering Intern · GIS Tech Inc.</h3><span class="muted">Jul – Aug 2026 · Changzhou, China</span></div>
+    <p>Altium schematic and PCB-layout exercises; assembled two SMT boards (40+ joints, 95% first-pass continuity). Shadowed six assembly, test and debug cycles on industrial laser direct imaging systems.</p>
+  </div>
+  <div class="entry">
+    <div class="row-head"><h3>Finance Officer and Workshop Co-Chair · Queen's Engineering Society</h3><span class="muted">May 2025 – May 2026</span></div>
+    <p>Managed $20,000+ across 100+ reimbursements, all closed on time; built templates that cut processing time by 35%. Co-led six workshops for 75+ students.</p>
+  </div>
+</section>
 
-                <div class="skills-grid">
-                    <article>
-                        <p>01</p>
-                        <h3>Embedded firmware</h3>
-                        <ul><li>C</li><li>STM32 HAL</li><li>GPIO</li><li>Timers &amp; PWM</li><li>UART</li></ul>
-                    </article>
-                    <article>
-                        <p>02</p>
-                        <h3>Hardware &amp; test</h3>
-                        <ul><li>MOSFET switching</li><li>Breadboard bring-up</li><li>DMM measurement</li><li>Test planning</li><li>Validation reporting</li></ul>
-                    </article>
-                    <article>
-                        <p>03</p>
-                        <h3>Engineering tools</h3>
-                        <ul><li>STM32CubeIDE</li><li>STM32CubeMX</li><li>Git &amp; GitHub</li><li>SolidWorks</li><li>KiCad &amp; LTspice</li></ul>
-                    </article>
-                </div>
-            </div>
-        </section>
+<!-- ============ Skills ============ -->
+<h2 id="skills">Skills</h2>
+<div class="skills">
+  <section class="card"><h3>Digital design and verification</h3><p>SystemVerilog, Verilog, RISC-V (RV32I), cocotb, Verilator, lockstep and constrained-random testing, Intel Quartus (FPGA)</p></section>
+  <section class="card"><h3>Embedded</h3><p>Embedded C, STM32 (HAL, CubeMX, CubeIDE), ESP32-S3 (ESP-IDF), UART, PWM, GPIO, timers</p></section>
+  <section class="card"><h3>Hardware and lab</h3><p>Altium (schematic, PCB), IC layout (coursework), SMT soldering, MOSFET switching, multimeter measurement, KiCad, LTspice</p></section>
+  <section class="card"><h3>Software and tools</h3><p>Python, C, C++, Swift / SwiftUI, Git and GitHub, GitHub Actions (CI), Make</p></section>
+</div>
 
-        <section class="section about-section" id="about">
-            <div class="shell about-grid">
-                <div class="about-photo-wrap">
-                    <img src="levi-guo-portrait.png" alt="Portrait of Levi Guo" class="about-photo">
-                    <span class="photo-label">Levi Guo · Queen’s University</span>
-                </div>
-                <div class="about-copy">
-                    <p class="section-index">04 / ABOUT</p>
-                    <h2>Curious about the whole engineering loop.</h2>
-                    <p>
-                        I’m an Engineering Physics student in the Electrical Option at Queen’s University.
-                        I’m most interested in work that crosses electrical hardware, embedded C,
-                        measurement, and test automation.
-                    </p>
-                    <p>
-                        I like taking a system from its first electrical checks through debugging and
-                        documented validation—not stopping when the code merely compiles. Outside
-                        engineering, I draw portraits and enjoy music production.
-                    </p>
-                </div>
-            </div>
-        </section>
+<!-- ============ For fun ============ -->
+<h2 id="fun">For fun</h2>
+<div class="grid">
+  <article class="card">
+    <h3>Let You In</h3>
+    <p class="muted">A mobile game I'm building in Godot.</p>
+    <div class="placeholder"><strong>Screenshot or GIF</strong><code>let-you-in.gif</code></div>
+  </article>
+  <article class="card">
+    <h3>Drawing and music</h3>
+    <p class="muted">I draw portraits and produce music.</p>
+    <div class="placeholder"><strong>A drawing</strong><code>drawing.jpg</code></div>
+  </article>
+</div>
 
-        <section class="contact-section" id="contact">
-            <div class="shell contact-grid">
-                <div>
-                    <p class="section-index">05 / CONTACT</p>
-                    <h2>Let’s talk about embedded systems and hardware validation.</h2>
-                </div>
-                <div class="contact-actions">
-                    <a class="button button-primary" href="mailto:leviguo741@gmail.com">Email Levi</a>
-                    <a href="https://www.linkedin.com/in/levi-guo741/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-                    <a href="https://github.com/LeviLives" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
+<!-- ============ About + contact ============ -->
+<h2 id="about">About</h2>
+<section class="card">
+  <p>I'm an Engineering Physics student in the Electrical option at Queen's University (GPA 4.01/4.30). The course where it clicked for me was Digital Systems: logic I wrote became hardware that did exactly what I described. Now I'm learning how chips are designed and proven correct, one block of my own CPU at a time.</p>
+  <p>I like taking a system from its first checks to documented proof that it works, not stopping when it merely compiles.</p>
+  <div class="actions">
+    <a class="btn primary" href="Levi_Guo_Resume.pdf" download>Download resume (PDF)</a>
+    <a class="btn" href="mailto:leviguo741@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/levi-guo741/">LinkedIn</a>
+  </div>
+</section>
 
-    <footer class="site-footer">
-        <div class="shell footer-grid">
-            <p>© <span id="current-year">2026</span> Levi Guo</p>
-            <p>Built with semantic HTML, CSS, and a small amount of JavaScript.</p>
-        </div>
-    </footer>
+<footer>© <span id="year">2026</span> Levi Guo · Styled after <a href="https://specklog.com">SpeckLog</a></footer>
+</main>
+
+<!-- Floating controls, like specklog.com -->
+<nav class="site-controls" aria-label="Site">
+  <details class="site-pages">
+    <summary class="site-control">Sections</summary>
+    <div class="page-menu">
+      <a href="#qrv">RISC-V CPU</a>
+      <a href="#stm32">STM32 platform</a>
+      <a href="#specklog">SpeckLog</a>
+      <a href="#cruise">Cruise Control</a>
+      <a href="#more">More projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="Levi_Guo_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </details>
+  <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
+</nav>
+<script src="site.js?v=1"></script>
 </body>
 </html>
