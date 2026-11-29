@@ -170,21 +170,20 @@ footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 4
 .phone-row figure img { border-radius: 14px; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
 .phone-row figure img.watch { aspect-ratio: auto; object-fit: contain; border-radius: 28%; }
 
-/* Project list: each project is an outlined card that opens in place (<details>/<summary>).
-   The whole row is the tap target; the chevron turns when it's open. */
+/* Project list (home): each project is an outlined card row linking to its own page in projects/. */
 .project-list { display: flex; flex-direction: column; gap: 14px; }
-.project-list .card.project { margin: 0; }
-details.card.project { display: block; padding: 0; }
-.project-row {
-  display: flex; align-items: flex-start; gap: 14px; padding: 18px 22px;
-  list-style: none; cursor: pointer; border-radius: 19px;
+.project-list .card.project-link { margin: 0; }
+a.project-link {
+  flex-direction: row; align-items: flex-start; gap: 16px; padding: 18px 22px;
+  color: inherit; text-decoration: none;
 }
-.project-row::-webkit-details-marker { display: none; }
-.project-row::marker { content: ''; }
-.project-row:hover { background: var(--callout); }
-.project-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
-details.project[open] > .project-row { border-radius: 19px 19px 0 0; }
-.project-row .app-icon { margin-top: 2px; }
+a.project-link:hover { background: var(--callout); }
+a.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.thumb { flex: none; width: 96px; height: 96px; margin: 2px 0 0; border-radius: 16px; }
+img.thumb.photo { object-fit: cover; border: 2px solid var(--outline); }
+img.thumb.app-icon { border-radius: 23%; }
+.thumb.placeholder { min-height: 0; padding: 4px; font-size: 12px; border-radius: 16px; }
+.compact .thumb { width: 72px; height: 72px; }
 .row-text { flex: 1; min-width: 0; }
 .row-text h3 { margin: 0 0 2px; }
 .compact .row-text h3 { font-size: 19px; }
@@ -192,32 +191,39 @@ details.project[open] > .project-row { border-radius: 19px 19px 0 0; }
 .row-summary { margin: 0; }
 .row-text .tags { margin: 10px 0 0; }
 .chevron {
-  flex: none; width: 34px; height: 34px; margin-top: 2px; border-radius: 50%;
+  flex: none; align-self: center; width: 34px; height: 34px; border-radius: 50%;
   border: 2px solid var(--outline); background: var(--fill); position: relative;
 }
 .chevron::after {
   content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
   border-right: 2.5px solid var(--text); border-bottom: 2.5px solid var(--text);
-  transform: translate(-50%, -70%) rotate(45deg); transition: transform .2s ease;
+  transform: translate(-70%, -50%) rotate(-45deg); transition: transform .15s ease;
 }
-details.project[open] > .project-row .chevron::after { transform: translate(-50%, -30%) rotate(225deg); }
-.project-body { padding: 16px 22px 20px; border-top: 2px solid var(--fill); }
-.project-body > :last-child { margin-bottom: 0; }
+a.project-link:hover .chevron::after { transform: translate(-45%, -50%) rotate(-45deg); }
+
+/* Project pages (projects/*.html) */
+.back-link { align-self: flex-start; display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; text-decoration: none; margin: 0 0 8px; }
+.back-link:hover { text-decoration: underline; }
+.project-hero { margin: 8px 0 18px; }
+.project-hero h1 { font-size: clamp(30px, 5vw, 40px); margin: 0 0 4px; }
+.project-hero .title-row { align-items: flex-start; }
+.project-hero .title-row .app-icon { margin-top: 4px; }
+.project-hero .tags { margin-bottom: 0; }
+.project-page .card + .back-link { margin-top: 8px; }
 .ci-badge { align-self: flex-start; margin-bottom: 12px; }
+
 @media (max-width: 700px) {
-  .project-row { padding: 16px; gap: 12px; }
-  .project-body { padding: 14px 16px 16px; }
-  .project-row .app-icon { width: 48px; height: 48px; }
-  .project-row .placeholder.app-icon { min-height: 48px !important; }
+  a.project-link { padding: 16px; gap: 12px; }
+  .thumb, .compact .thumb { width: 56px; height: 56px; border-radius: 12px; }
+  .chevron { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .chevron::after { transition: none; } }
 
 /* Safari fills the gap between selected blocks out to the page edges, except inside flex columns
    (same fix as specklog.com). So the text containers are flex columns; spacing uses margins, which don't collapse here.
-   Project rows: <details> stays a block (some browsers ignore flex on it), so its two text containers,
-   .row-text and .project-body, are the flex columns. */
-body, main, section, article, .card, .entry, figure, .row-text, .project-body { display: flex; flex-direction: column; }
-details.card.project { display: block; }
-.row-text .tags { align-self: stretch; }
+   Project rows: the row text and the project-page header are flex columns too. */
+body, main, section, article, .card, .entry, figure, .row-text, .project-hero { display: flex; flex-direction: column; }
+a.project-link { flex-direction: row; }
+.row-text .tags, .project-hero .tags { align-self: stretch; }
 .seeking { align-self: flex-start; }
 .actions, .links { align-self: stretch; }

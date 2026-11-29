@@ -7,7 +7,7 @@
 <meta name="description" content="Levi Guo: Engineering Physics student at Queen's University designing and verifying digital hardware: a RISC-V CPU in SystemVerilog, embedded firmware, and iOS apps.">
 <script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 <main id="top">
@@ -28,13 +28,11 @@
   <img class="portrait" src="levi-guo-portrait.png" alt="Portrait of Levi Guo">
 </header>
 
-<!-- ============ Projects: an expandable list. Each row is a <details>; tap a row to open its full write-up. ============ -->
+<!-- ============ Projects: a list of rows; each opens its own page in projects/ ============ -->
 <h2 id="projects">Projects</h2>
 <div class="project-list">
-
-<!-- ============ 01 QRV ============ -->
-<details class="card project" id="qrv" open>
-  <summary class="project-row">
+  <a class="card project-link" href="projects/qrv.html">
+    <div class="thumb placeholder" aria-hidden="true">diagram</div>
     <div class="row-text">
       <div class="eyebrow">Featured 01 · RISC-V CPU</div>
       <h3>QRV: a RISC-V CPU in SystemVerilog</h3>
@@ -43,52 +41,9 @@
       <ul class="tags"><li>SystemVerilog</li><li>RV32I</li><li>cocotb</li><li>Verilator</li><li>Python</li><li>GitHub Actions</li></ul>
     </div>
     <span class="chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="project-body">
-  <!-- CI badge: updates itself from GitHub Actions -->
-  <a class="ci-badge" href="https://github.com/LeviLives/qrv/actions"><img src="https://github.com/LeviLives/qrv/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
-
-  <p>A single-cycle RV32I core that runs all 37 base instructions. What I care about most is how it's checked: every instruction the core finishes is compared, in lockstep, against a separate Python instruction-set simulator. The two must agree on the PC, the register written and its value, and every store.</p>
-
-  <div class="stats">
-    <div class="stat"><b>37</b><span>RV32I instructions</span></div>
-    <div class="stat"><b>25 × 400</b><span>random programs × instructions per run</span></div>
-    <div class="stat"><b>Every commit</b><span>tests run in CI</span></div>
-    <div class="stat"><b>Caught</b><span>a deliberate bug, at the exact instruction</span></div>
-  </div>
-
-  <div class="two-col">
-    <!-- PLACEHOLDER: datapath diagram. Export the README's datapath diagram as qrv-datapath.png, then replace this div with:
-         <figure><img src="qrv-datapath.png" alt="QRV single-cycle datapath"><figcaption>...</figcaption></figure> -->
-    <div class="placeholder"><strong>Datapath diagram</strong>PC → instruction memory → decoder → registers → ALU → data memory → write-back<br><code>qrv-datapath.png</code></div>
-    <!-- PLACEHOLDER: test-bench diagram -->
-    <div class="placeholder"><strong>Test-bench diagram</strong>CPU trace port ⇄ cocotb ⇄ Python reference model<br><code>qrv-testbench.png</code></div>
-  </div>
-  <!-- PLACEHOLDER: waveform screenshot from `make WAVES=1` (open in GTKWave or Surfer) -->
-  <div class="placeholder"><strong>Waveform screenshot</strong>A few instructions running, from <code>make WAVES=1</code><br><code>qrv-waves.png</code></div>
-
-  <h4>Status</h4>
-  <ul class="status">
-    <li><span class="pill done">Done</span><span>Single-cycle core, all 37 RV32I instructions, RVFI-style trace port</span></li>
-    <li><span class="pill done">Done</span><span>Lockstep testing against a Python model: directed tests + constrained-random programs, CI on every commit</span></li>
-    <li><span class="pill done">Done</span><span>Mutation check: a broken arithmetic shift was caught at the exact failing instruction</span></li>
-    <li><span class="pill next">Next</span><span>5-stage pipeline: I'm designing the forwarding and hazard units myself</span></li>
-    <li><span class="pill later">Later</span><span>Official <code>riscv-tests</code>, then running it on an FPGA board</span></li>
-  </ul>
-
-  <div class="callout"><strong>How this was built.</strong> I used Claude to get the first version running fast. I'm now rewriting each block myself and designing the pipeline's hazard logic, verified by the same test bench.</div>
-
-  <div class="links">
-    <a class="btn" href="https://github.com/LeviLives/qrv">Repository</a>
-    <!-- PLACEHOLDER: demo video link (a 1-minute screen recording of `make` passing + the waveform) -->
-    <a class="btn" href="#" aria-disabled="true" title="Add your demo link">Demo video (coming soon)</a>
-  </div>
-  </div>
-</details>
-
-<!-- ============ 02 STM32 ============ -->
-<details class="card project" id="stm32">
-  <summary class="project-row">
+  </a>
+  <a class="card project-link" href="projects/stm32.html">
+    <img class="thumb photo" src="mosfet_bringup.jpg" alt="" loading="lazy">
     <div class="row-text">
       <div class="eyebrow">Featured 02 · Embedded hardware</div>
       <h3>STM32 hardware test and control platform</h3>
@@ -97,48 +52,9 @@
       <ul class="tags"><li>STM32F446RE</li><li>Embedded C</li><li>STM32 HAL</li><li>PWM</li><li>UART</li><li>MOSFET switching</li></ul>
     </div>
     <span class="chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="project-body">
-  <p>A small but complete control-and-test platform: a 3.3 V microcontroller safely drives an externally powered load, changes its output while running over a serial command line, and keeps credible validation evidence.</p>
-
-  <div class="stats">
-    <div class="stat"><b>0.04 V</b><span>MOSFET on-state drop</span></div>
-    <div class="stat"><b>9.38 mA</b><span>measured load current</span></div>
-    <div class="stat"><b>115200</b><span>UART baud</span></div>
-    <div class="stat"><b>5 / 5</b><span>PWM points matched</span></div>
-  </div>
-
-  <div class="two-col">
-    <figure><img src="mosfet_bringup.jpg" alt="NUCLEO-F446RE with a 2N7000 low-side MOSFET switch driving an LED load" loading="lazy"><figcaption>NUCLEO-F446RE, 2N7000 low-side switch, externally powered LED load.</figcaption></figure>
-    <figure><img src="2026-09-22_uart_terminal.png" alt="UART terminal showing status, PWM commands and rejected malformed input" loading="lazy"><figcaption>UART commands, including rejected malformed and out-of-range input.</figcaption></figure>
-  </div>
-
-  <table>
-    <thead><tr><th>PWM command</th><th>Expected average</th><th>Measured average</th></tr></thead>
-    <tbody>
-      <tr><td>0%</td><td>0.00 V</td><td>0.00 V</td></tr>
-      <tr><td>25%</td><td>0.82 V</td><td>0.82 V</td></tr>
-      <tr><td>50%</td><td>1.64 V</td><td>1.64 V</td></tr>
-      <tr><td>75%</td><td>2.46 V</td><td>2.46 V</td></tr>
-      <tr><td>100%</td><td>3.28 V</td><td>3.28 V</td></tr>
-    </tbody>
-  </table>
-  <p class="muted">Known limitation: TIM2 is set for a nominal 1 kHz, but the frequency and edges haven't been checked on an oscilloscope yet.</p>
-  <!-- PLACEHOLDER: oscilloscope capture once you measure the 1 kHz PWM in a lab -->
-  <div class="placeholder"><strong>Oscilloscope capture (to do)</strong>1 kHz PWM at 25 / 50 / 75%<br><code>stm32-scope.png</code></div>
-
-  <div class="links">
-    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform">Repository</a>
-    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4">Demo video</a>
-    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md">Validation report</a>
-  </div>
-  </div>
-</details>
-
-<!-- ============ 03 SpeckLog ============ -->
-<details class="card project" id="specklog">
-  <summary class="project-row">
-    <img class="app-icon" src="specklog-app-icon.png" alt="SpeckLog app icon">
+  </a>
+  <a class="card project-link" href="projects/specklog.html">
+    <img class="thumb app-icon" src="specklog-app-icon.png" alt="">
     <div class="row-text">
       <div class="eyebrow">03 · iOS app</div>
       <h3>SpeckLog</h3>
@@ -147,32 +63,9 @@
       <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>iCloud sync</li><li>iPhone + iPad</li></ul>
     </div>
     <span class="chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="project-body">
-  <p>A private daily photo journal for your skin. I designed, built, tested and shipped it alone: the app, its sync, the public website and its support pages, in light and dark mode. This site borrows its look.</p>
-  <!-- Real screenshots from my own iPhone (my face, my marks); doctor, treatments and insights cards show the app's sample data. -->
-  <div class="phone-row">
-    <figure><img src="img/specklog-real-journal.jpg" alt="SpeckLog: Journal: my own photo with 12 spots marked" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Journal</figcaption></figure>
-    <figure><img src="img/specklog-real-calendar.jpg" alt="SpeckLog: Calendar with streak and monthly totals" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Calendar</figcaption></figure>
-    <figure><img src="img/specklog-real-doctor-report.jpg" alt="SpeckLog: Doctor Visit Report with a heat map of where spots were marked" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Doctor report</figcaption></figure>
-    <figure><img src="img/specklog-real-doctor-card.jpg" alt="SpeckLog: Doctor card and quick actions (sample data)" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Doctor + actions</figcaption></figure>
-    <figure><img src="img/specklog-real-treatments.jpg" alt="SpeckLog: Treatments and events with day counts (sample data)" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Treatments</figcaption></figure>
-    <figure><img src="img/specklog-real-insights.jpg" alt="SpeckLog: Patterns and insights chart (sample data)" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Patterns + insights</figcaption></figure>
-    <figure><img src="img/specklog-real-gallery.jpg" alt="SpeckLog: Photo gallery filtered by type" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>Gallery</figcaption></figure>
-  </div>
-  <div class="links">
-    <a class="btn" href="https://specklog.com">specklog.com</a>
-    <!-- PLACEHOLDER: App Store link + badge once you have the URL -->
-    <a class="btn" href="#" aria-disabled="true" title="Add the App Store link">App Store (link coming)</a>
-  </div>
-  </div>
-</details>
-
-<!-- ============ 04 Cruise Control ============ -->
-<details class="card project" id="cruise">
-  <summary class="project-row">
-    <!-- PLACEHOLDER: Cruise Control app icon (cruise-control-icon.png) -->
-    <div class="placeholder app-icon" style="min-height:64px;padding:4px;font-size:11px">icon</div>
+  </a>
+  <a class="card project-link" href="projects/cruise-control.html">
+    <div class="thumb placeholder app-icon">icon</div>
     <div class="row-text">
       <div class="eyebrow">04 · Apple Watch app</div>
       <h3>Cruise Control</h3>
@@ -181,71 +74,42 @@
       <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>watchOS</li><li>HealthKit</li><li>Watch Connectivity</li></ul>
     </div>
     <span class="chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="project-body">
-  <p>A workout timer for Apple Watch and iPhone. The watch counts down every rep and rest with haptic cues, so you never look at your wrist mid-set. Routines are edited on either device and stay in sync.</p>
-  <!-- Simulator screenshots with sample data; each has a light and a dark version that follows the site theme. -->
-  <div class="phone-row">
-    <figure><img class="only-light" src="img/cruise-workout-light.png?v=2" alt="Cruise Control workout screen on iPhone" loading="lazy"><img class="only-dark" src="img/cruise-workout-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: workout</figcaption></figure>
-    <figure><img class="only-light" src="img/cruise-progress-light.png?v=2" alt="Cruise Control progress overview with stat tiles" loading="lazy"><img class="only-dark" src="img/cruise-progress-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: progress</figcaption></figure>
-    <figure><img class="only-light watch" src="img/cruise-watch-light.png?v=2" alt="Cruise Control timer on Apple Watch" loading="lazy"><img class="only-dark watch" src="img/cruise-watch-dark.png?v=2" alt="" loading="lazy"><figcaption>Apple Watch: timer</figcaption></figure>
-  </div>
-  <!-- PLACEHOLDER: a short demo video of a real workout on the watch (cruise-demo.mp4) -->
-  <div class="placeholder"><strong>Demo video</strong>A real set on the watch, with the haptic cues<br><code>cruise-demo.mp4</code></div>
-  </div>
-</details>
-
+  </a>
 </div>
 
 <!-- ============ More projects ============ -->
 <h2 id="more">More projects</h2>
 <div class="project-list compact">
-  <details class="card project" id="wildfire">
-    <summary class="project-row">
-      <div class="row-text">
-        <div class="eyebrow">Team of 6 · Jan – Apr 2025</div>
-        <h3>Wildfire weather station</h3>
-        <p class="row-summary">ESP32-S3 sensor prototype for temperature, humidity and air quality.</p>
-        <ul class="tags"><li>ESP32-S3</li><li>Sensors</li><li>Wireless</li><li>Team lead</li></ul>
-      </div>
-      <span class="chevron" aria-hidden="true"></span>
-    </summary>
-    <div class="project-body">
-    <p>ESP32-S3 prototype sensing temperature, humidity and air quality every 2 seconds, with wireless updates under 200 ms. I coordinated the work breakdown; we hit all four milestones.</p>
-    <!-- PLACEHOLDER: photo of the prototype (wildfire.jpg) -->
-    <div class="placeholder"><strong>Photo</strong><code>wildfire.jpg</code></div>
+  <a class="card project-link" href="projects/wildfire.html">
+    <div class="thumb placeholder" aria-hidden="true">photo</div>
+    <div class="row-text">
+      <div class="eyebrow">Team of 6 · Jan – Apr 2025</div>
+      <h3>Wildfire weather station</h3>
+      <p class="row-summary">ESP32-S3 sensor prototype for temperature, humidity and air quality.</p>
+      <ul class="tags"><li>ESP32-S3</li><li>Sensors</li><li>Wireless</li><li>Team lead</li></ul>
     </div>
-  </details>
-  <details class="card project" id="filtration">
-    <summary class="project-row">
-      <div class="row-text">
-        <div class="eyebrow">APSC 101 design project</div>
-        <h3>Water pre-filtration system</h3>
-        <p class="row-summary">A SolidWorks dispensing assembly and a sand-filter prototype.</p>
-        <ul class="tags"><li>SolidWorks</li><li>Prototyping</li></ul>
-      </div>
-      <span class="chevron" aria-hidden="true"></span>
-    </summary>
-    <div class="project-body">
-    <p>Designed the dispensing assembly in SolidWorks and helped build the mounts, tubing and sand-filter prototype.</p>
-    <div class="placeholder"><strong>Photo or CAD render</strong><code>filtration.jpg</code></div>
+    <span class="chevron" aria-hidden="true"></span>
+  </a>
+  <a class="card project-link" href="projects/filtration.html">
+    <div class="thumb placeholder" aria-hidden="true">photo</div>
+    <div class="row-text">
+      <div class="eyebrow">APSC 101 design project</div>
+      <h3>Water pre-filtration system</h3>
+      <p class="row-summary">A SolidWorks dispensing assembly and a sand-filter prototype.</p>
+      <ul class="tags"><li>SolidWorks</li><li>Prototyping</li></ul>
     </div>
-  </details>
-  <details class="card project" id="teams">
-    <summary class="project-row">
-      <div class="row-text">
-        <div class="eyebrow">Student teams</div>
-        <h3>Queen's engineering teams</h3>
-        <p class="row-summary">Electrical work on VEX Robotics and Queen's Racing.</p>
-        <ul class="tags"><li>Wiring standards</li><li>Documentation</li><li>CAD</li></ul>
-      </div>
-      <span class="chevron" aria-hidden="true"></span>
-    </summary>
-    <div class="project-body">
-    <p>Electrical work on VEX Robotics (power team lead) and Queen's Racing: connector research, wiring standards, electrical documentation and CAD onboarding.</p>
-    <div class="placeholder"><strong>Team photo</strong><code>teams.jpg</code></div>
+    <span class="chevron" aria-hidden="true"></span>
+  </a>
+  <a class="card project-link" href="projects/teams.html">
+    <div class="thumb placeholder" aria-hidden="true">photo</div>
+    <div class="row-text">
+      <div class="eyebrow">Student teams</div>
+      <h3>Queen's engineering teams</h3>
+      <p class="row-summary">Electrical work on VEX Robotics and Queen's Racing.</p>
+      <ul class="tags"><li>Wiring standards</li><li>Documentation</li><li>CAD</li></ul>
     </div>
-  </details>
+    <span class="chevron" aria-hidden="true"></span>
+  </a>
 </div>
 
 <!-- ============ Experience ============ -->
@@ -305,10 +169,11 @@
   <details class="site-pages">
     <summary class="site-control">Sections</summary>
     <div class="page-menu">
-      <a href="#qrv">RISC-V CPU</a>
-      <a href="#stm32">STM32 platform</a>
-      <a href="#specklog">SpeckLog</a>
-      <a href="#cruise">Cruise Control</a>
+      <a href="#projects">Projects</a>
+      <a href="projects/qrv.html">RISC-V CPU</a>
+      <a href="projects/stm32.html">STM32 platform</a>
+      <a href="projects/specklog.html">SpeckLog</a>
+      <a href="projects/cruise-control.html">Cruise Control</a>
       <a href="#more">More projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -318,6 +183,6 @@
   </details>
   <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
 </nav>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

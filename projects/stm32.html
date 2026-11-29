@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32 hardware test and control platform | Levi Guo</title>
+<meta name="description" content="STM32 hardware test and control platform: A 3.3 V microcontroller driving an externally powered load, controlled over UART, with measured validation.">
+<script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css?v=7">
+</head>
+<body>
+<main id="top" class="project-page">
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<header class="project-hero">
+  <div class="title-row">
+    <div>
+      <div class="eyebrow">Featured 02 · Embedded hardware</div>
+      <h1>STM32 hardware test and control platform</h1>
+      <p class="row-meta">Personal project · Sep 2026 – present · verified prototype</p>
+    </div>
+  </div>
+  <ul class="tags"><li>STM32F446RE</li><li>Embedded C</li><li>STM32 HAL</li><li>PWM</li><li>UART</li><li>MOSFET switching</li></ul>
+</header>
+
+<article class="card">
+  <p>A small but complete control-and-test platform: a 3.3 V microcontroller safely drives an externally powered load, changes its output while running over a serial command line, and keeps credible validation evidence.</p>
+
+  <div class="stats">
+    <div class="stat"><b>0.04 V</b><span>MOSFET on-state drop</span></div>
+    <div class="stat"><b>9.38 mA</b><span>measured load current</span></div>
+    <div class="stat"><b>115200</b><span>UART baud</span></div>
+    <div class="stat"><b>5 / 5</b><span>PWM points matched</span></div>
+  </div>
+
+  <div class="two-col">
+    <figure><img src="../mosfet_bringup.jpg" alt="NUCLEO-F446RE with a 2N7000 low-side MOSFET switch driving an LED load" loading="lazy"><figcaption>NUCLEO-F446RE, 2N7000 low-side switch, externally powered LED load.</figcaption></figure>
+    <figure><img src="../2026-09-22_uart_terminal.png" alt="UART terminal showing status, PWM commands and rejected malformed input" loading="lazy"><figcaption>UART commands, including rejected malformed and out-of-range input.</figcaption></figure>
+  </div>
+
+  <table>
+    <thead><tr><th>PWM command</th><th>Expected average</th><th>Measured average</th></tr></thead>
+    <tbody>
+      <tr><td>0%</td><td>0.00 V</td><td>0.00 V</td></tr>
+      <tr><td>25%</td><td>0.82 V</td><td>0.82 V</td></tr>
+      <tr><td>50%</td><td>1.64 V</td><td>1.64 V</td></tr>
+      <tr><td>75%</td><td>2.46 V</td><td>2.46 V</td></tr>
+      <tr><td>100%</td><td>3.28 V</td><td>3.28 V</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Known limitation: TIM2 is set for a nominal 1 kHz, but the frequency and edges haven't been checked on an oscilloscope yet.</p>
+  <!-- PLACEHOLDER: oscilloscope capture once you measure the 1 kHz PWM in a lab -->
+  <div class="placeholder"><strong>Oscilloscope capture (to do)</strong>1 kHz PWM at 25 / 50 / 75%<br><code>stm32-scope.png</code></div>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform">Repository</a>
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4">Demo video</a>
+    <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md">Validation report</a>
+  </div>
+</article>
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<footer>© <span id="year">2026</span> Levi Guo · Styled after <a href="https://specklog.com">SpeckLog</a></footer>
+</main>
+
+<!-- Floating controls, like specklog.com -->
+<nav class="site-controls" aria-label="Site">
+  <details class="site-pages">
+    <summary class="site-control">Sections</summary>
+    <div class="page-menu">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">All projects</a>
+      <a href="qrv.html">RISC-V CPU</a>
+      <a href="specklog.html">SpeckLog</a>
+      <a href="cruise-control.html">Cruise Control</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../Levi_Guo_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </details>
+  <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
+</nav>
+<script src="../site.js?v=3"></script>
+</body>
+</html>
