@@ -170,8 +170,54 @@ footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 4
 .phone-row figure img { border-radius: 14px; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
 .phone-row figure img.watch { aspect-ratio: auto; object-fit: contain; border-radius: 28%; }
 
+/* Project list: each project is an outlined card that opens in place (<details>/<summary>).
+   The whole row is the tap target; the chevron turns when it's open. */
+.project-list { display: flex; flex-direction: column; gap: 14px; }
+.project-list .card.project { margin: 0; }
+details.card.project { display: block; padding: 0; }
+.project-row {
+  display: flex; align-items: flex-start; gap: 14px; padding: 18px 22px;
+  list-style: none; cursor: pointer; border-radius: 19px;
+}
+.project-row::-webkit-details-marker { display: none; }
+.project-row::marker { content: ''; }
+.project-row:hover { background: var(--callout); }
+.project-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
+details.project[open] > .project-row { border-radius: 19px 19px 0 0; }
+.project-row .app-icon { margin-top: 2px; }
+.row-text { flex: 1; min-width: 0; }
+.row-text h3 { margin: 0 0 2px; }
+.compact .row-text h3 { font-size: 19px; }
+.row-meta { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.row-summary { margin: 0; }
+.row-text .tags { margin: 10px 0 0; }
+.chevron {
+  flex: none; width: 34px; height: 34px; margin-top: 2px; border-radius: 50%;
+  border: 2px solid var(--outline); background: var(--fill); position: relative;
+}
+.chevron::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
+  border-right: 2.5px solid var(--text); border-bottom: 2.5px solid var(--text);
+  transform: translate(-50%, -70%) rotate(45deg); transition: transform .2s ease;
+}
+details.project[open] > .project-row .chevron::after { transform: translate(-50%, -30%) rotate(225deg); }
+.project-body { padding: 16px 22px 20px; border-top: 2px solid var(--fill); }
+.project-body > :last-child { margin-bottom: 0; }
+.ci-badge { align-self: flex-start; margin-bottom: 12px; }
+@media (max-width: 700px) {
+  .project-row { padding: 16px; gap: 12px; }
+  .project-body { padding: 14px 16px 16px; }
+  .project-row .app-icon { width: 48px; height: 48px; }
+  .project-row .placeholder.app-icon { min-height: 48px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .chevron::after { transition: none; } }
+
 /* Safari fills the gap between selected blocks out to the page edges, except inside flex columns
-   (same fix as specklog.com). So the text containers are flex columns; spacing uses margins, which don't collapse here. */
-body, main, section, article, .card, .entry, figure { display: flex; flex-direction: column; }
+   (same fix as specklog.com). So the text containers are flex columns; spacing uses margins, which don't collapse here.
+   Project rows: <details> stays a block (some browsers ignore flex on it), so its two text containers,
+   .row-text and .project-body, are the flex columns. */
+body, main, section, article, .card, .entry, figure, .row-text, .project-body { display: flex; flex-direction: column; }
+details.card.project { display: block; }
+.row-text .tags { align-self: stretch; }
 .seeking { align-self: flex-start; }
 .actions, .links { align-self: stretch; }

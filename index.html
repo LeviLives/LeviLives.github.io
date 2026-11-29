@@ -7,7 +7,7 @@
 <meta name="description" content="Levi Guo: Engineering Physics student at Queen's University designing and verifying digital hardware: a RISC-V CPU in SystemVerilog, embedded firmware, and iOS apps.">
 <script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <main id="top">
@@ -28,18 +28,25 @@
   <img class="portrait" src="levi-guo-portrait.png" alt="Portrait of Levi Guo">
 </header>
 
+<!-- ============ Projects: an expandable list. Each row is a <details>; tap a row to open its full write-up. ============ -->
+<h2 id="projects">Projects</h2>
+<div class="project-list">
+
 <!-- ============ 01 QRV ============ -->
-<h2 id="qrv">Featured 01 · RISC-V CPU</h2>
-<article class="card">
-  <div class="project-head">
-    <div>
-      <div class="eyebrow">Personal project · Nov 2026 – present</div>
+<details class="card project" id="qrv" open>
+  <summary class="project-row">
+    <div class="row-text">
+      <div class="eyebrow">Featured 01 · RISC-V CPU</div>
       <h3>QRV: a RISC-V CPU in SystemVerilog</h3>
+      <p class="row-meta">Personal project · Nov 2026 – present</p>
+      <p class="row-summary">A single-cycle RV32I core, checked instruction by instruction against a Python reference model.</p>
+      <ul class="tags"><li>SystemVerilog</li><li>RV32I</li><li>cocotb</li><li>Verilator</li><li>Python</li><li>GitHub Actions</li></ul>
     </div>
-    <!-- CI badge: updates itself from GitHub Actions -->
-    <a href="https://github.com/LeviLives/qrv/actions"><img src="https://github.com/LeviLives/qrv/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
-  </div>
-  <ul class="tags"><li>SystemVerilog</li><li>RV32I</li><li>cocotb</li><li>Verilator</li><li>Python</li><li>GitHub Actions</li></ul>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
+  <!-- CI badge: updates itself from GitHub Actions -->
+  <a class="ci-badge" href="https://github.com/LeviLives/qrv/actions"><img src="https://github.com/LeviLives/qrv/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
 
   <p>A single-cycle RV32I core that runs all 37 base instructions. What I care about most is how it's checked: every instruction the core finishes is compared, in lockstep, against a separate Python instruction-set simulator. The two must agree on the PC, the register written and its value, and every store.</p>
 
@@ -76,14 +83,22 @@
     <!-- PLACEHOLDER: demo video link (a 1-minute screen recording of `make` passing + the waveform) -->
     <a class="btn" href="#" aria-disabled="true" title="Add your demo link">Demo video (coming soon)</a>
   </div>
-</article>
+  </div>
+</details>
 
 <!-- ============ 02 STM32 ============ -->
-<h2 id="stm32">Featured 02 · Embedded hardware</h2>
-<article class="card">
-  <div class="eyebrow">Personal project · Sep 2026 – present · verified prototype</div>
-  <h3>STM32 hardware test and control platform</h3>
-  <ul class="tags"><li>STM32F446RE</li><li>Embedded C</li><li>STM32 HAL</li><li>PWM</li><li>UART</li><li>MOSFET switching</li></ul>
+<details class="card project" id="stm32">
+  <summary class="project-row">
+    <div class="row-text">
+      <div class="eyebrow">Featured 02 · Embedded hardware</div>
+      <h3>STM32 hardware test and control platform</h3>
+      <p class="row-meta">Personal project · Sep 2026 – present · verified prototype</p>
+      <p class="row-summary">A 3.3 V microcontroller driving an externally powered load, controlled over UART, with measured validation.</p>
+      <ul class="tags"><li>STM32F446RE</li><li>Embedded C</li><li>STM32 HAL</li><li>PWM</li><li>UART</li><li>MOSFET switching</li></ul>
+    </div>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
   <p>A small but complete control-and-test platform: a 3.3 V microcontroller safely drives an externally powered load, changes its output while running over a serial command line, and keeps credible validation evidence.</p>
 
   <div class="stats">
@@ -117,19 +132,23 @@
     <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/images_videos/2026-09-22_uart_led_control.mp4">Demo video</a>
     <a class="btn" href="https://github.com/LeviLives/stm32-hardware-test-platform/blob/main/docs/lab_notes/pwm_validation.md">Validation report</a>
   </div>
-</article>
+  </div>
+</details>
 
 <!-- ============ 03 SpeckLog ============ -->
-<h2 id="specklog">03 · iOS app</h2>
-<article class="card">
-  <div class="title-row">
+<details class="card project" id="specklog">
+  <summary class="project-row">
     <img class="app-icon" src="specklog-app-icon.png" alt="SpeckLog app icon">
-    <div>
-      <div class="eyebrow">Solo-built iOS app · 2026</div>
+    <div class="row-text">
+      <div class="eyebrow">03 · iOS app</div>
       <h3>SpeckLog</h3>
+      <p class="row-meta">Solo-built iOS app · 2026</p>
+      <p class="row-summary">A private daily photo journal for your skin, designed, built and shipped alone.</p>
+      <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>iCloud sync</li><li>iPhone + iPad</li></ul>
     </div>
-  </div>
-  <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>iCloud sync</li><li>iPhone + iPad</li></ul>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
   <p>A private daily photo journal for your skin. I designed, built, tested and shipped it alone: the app, its sync, the public website and its support pages, in light and dark mode. This site borrows its look.</p>
   <!-- Real screenshots from my own iPhone (my face, my marks); doctor, treatments and insights cards show the app's sample data. -->
   <div class="phone-row">
@@ -146,20 +165,24 @@
     <!-- PLACEHOLDER: App Store link + badge once you have the URL -->
     <a class="btn" href="#" aria-disabled="true" title="Add the App Store link">App Store (link coming)</a>
   </div>
-</article>
+  </div>
+</details>
 
 <!-- ============ 04 Cruise Control ============ -->
-<h2 id="cruise">04 · Apple Watch app</h2>
-<article class="card">
-  <div class="title-row">
+<details class="card project" id="cruise">
+  <summary class="project-row">
     <!-- PLACEHOLDER: Cruise Control app icon (cruise-control-icon.png) -->
     <div class="placeholder app-icon" style="min-height:64px;padding:4px;font-size:11px">icon</div>
-    <div>
-      <div class="eyebrow">In development · 2026 · working name</div>
+    <div class="row-text">
+      <div class="eyebrow">04 · Apple Watch app</div>
       <h3>Cruise Control</h3>
+      <p class="row-meta">In development · 2026 · working name</p>
+      <p class="row-summary">An Apple Watch workout timer with haptic cues, synced with iPhone.</p>
+      <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>watchOS</li><li>HealthKit</li><li>Watch Connectivity</li></ul>
     </div>
-  </div>
-  <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>watchOS</li><li>HealthKit</li><li>Watch Connectivity</li></ul>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
   <p>A workout timer for Apple Watch and iPhone. The watch counts down every rep and rest with haptic cues, so you never look at your wrist mid-set. Routines are edited on either device and stay in sync.</p>
   <!-- Simulator screenshots with sample data; each has a light and a dark version that follows the site theme. -->
   <div class="phone-row">
@@ -169,30 +192,60 @@
   </div>
   <!-- PLACEHOLDER: a short demo video of a real workout on the watch (cruise-demo.mp4) -->
   <div class="placeholder"><strong>Demo video</strong>A real set on the watch, with the haptic cues<br><code>cruise-demo.mp4</code></div>
-</article>
+  </div>
+</details>
+
+</div>
 
 <!-- ============ More projects ============ -->
 <h2 id="more">More projects</h2>
-<div class="grid">
-  <article class="card">
-    <div class="eyebrow">Team of 6 · Jan – Apr 2025</div>
-    <h3>Wildfire weather station</h3>
+<div class="project-list compact">
+  <details class="card project" id="wildfire">
+    <summary class="project-row">
+      <div class="row-text">
+        <div class="eyebrow">Team of 6 · Jan – Apr 2025</div>
+        <h3>Wildfire weather station</h3>
+        <p class="row-summary">ESP32-S3 sensor prototype for temperature, humidity and air quality.</p>
+        <ul class="tags"><li>ESP32-S3</li><li>Sensors</li><li>Wireless</li><li>Team lead</li></ul>
+      </div>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="project-body">
     <p>ESP32-S3 prototype sensing temperature, humidity and air quality every 2 seconds, with wireless updates under 200 ms. I coordinated the work breakdown; we hit all four milestones.</p>
     <!-- PLACEHOLDER: photo of the prototype (wildfire.jpg) -->
     <div class="placeholder"><strong>Photo</strong><code>wildfire.jpg</code></div>
-  </article>
-  <article class="card">
-    <div class="eyebrow">APSC 101 design project</div>
-    <h3>Water pre-filtration system</h3>
+    </div>
+  </details>
+  <details class="card project" id="filtration">
+    <summary class="project-row">
+      <div class="row-text">
+        <div class="eyebrow">APSC 101 design project</div>
+        <h3>Water pre-filtration system</h3>
+        <p class="row-summary">A SolidWorks dispensing assembly and a sand-filter prototype.</p>
+        <ul class="tags"><li>SolidWorks</li><li>Prototyping</li></ul>
+      </div>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="project-body">
     <p>Designed the dispensing assembly in SolidWorks and helped build the mounts, tubing and sand-filter prototype.</p>
     <div class="placeholder"><strong>Photo or CAD render</strong><code>filtration.jpg</code></div>
-  </article>
-  <article class="card">
-    <div class="eyebrow">Student teams</div>
-    <h3>Queen's engineering teams</h3>
+    </div>
+  </details>
+  <details class="card project" id="teams">
+    <summary class="project-row">
+      <div class="row-text">
+        <div class="eyebrow">Student teams</div>
+        <h3>Queen's engineering teams</h3>
+        <p class="row-summary">Electrical work on VEX Robotics and Queen's Racing.</p>
+        <ul class="tags"><li>Wiring standards</li><li>Documentation</li><li>CAD</li></ul>
+      </div>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="project-body">
     <p>Electrical work on VEX Robotics (power team lead) and Queen's Racing: connector research, wiring standards, electrical documentation and CAD onboarding.</p>
     <div class="placeholder"><strong>Team photo</strong><code>teams.jpg</code></div>
-  </article>
+    </div>
+  </details>
 </div>
 
 <!-- ============ Experience ============ -->
@@ -265,6 +318,6 @@
   </details>
   <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
 </nav>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
