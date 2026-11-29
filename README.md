@@ -14,6 +14,7 @@ Then open `http://127.0.0.1:4173`.
 
 ## Content status
 
-- STM32 project claims and measurements are grounded in the public project repository.
-- The older resume PDF remains in the repository for reference but is intentionally not linked from the site until it is updated.
-- Additional experience dates, project media, and a current resume still need confirmation.
+- Redesigned 2026-11-28: QRV (RISC-V CPU) featured first, then the STM32 platform, SpeckLog and Cruise Control. Styled after specklog.com, with light and dark themes.
+- `Levi_Guo_Resume.pdf` is the current one-page resume (the web copy has no phone number).
+- Dashed boxes in `index.html` are placeholders for photos and demos; each names the file to drop in.
+- `stylePersonnal.css` and `script.js` belong to the old design and are no longer used.
