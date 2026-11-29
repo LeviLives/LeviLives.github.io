@@ -10,15 +10,15 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #171310; --card: #221b17; --text: #f4eee8; --muted: #cabbb0; --outline: #f1ded0;
-  --fill: #342a24; --accent: #f1ded0; --callout: #2a221d;
+  --bg: #2f1d16; --card: #3d2720; --text: #fbefe4; --muted: #dcc0ad; --outline: #9c7158;
+  --fill: #533629; --accent: #f2cdb0; --callout: #472d23;
   --good: #8fd49b; --next: #f0c27a;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #171310; --card: #221b17; --text: #f4eee8; --muted: #cabbb0; --outline: #f1ded0;
-    --fill: #342a24; --accent: #f1ded0; --callout: #2a221d;
+    --bg: #2f1d16; --card: #3d2720; --text: #fbefe4; --muted: #dcc0ad; --outline: #9c7158;
+    --fill: #533629; --accent: #f2cdb0; --callout: #472d23;
     --good: #8fd49b; --next: #f0c27a;
     color-scheme: dark;
   }
@@ -169,3 +169,9 @@ footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 4
 }
 .phone-row figure img { border-radius: 14px; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
 .phone-row figure img.watch { aspect-ratio: auto; object-fit: contain; border-radius: 28%; }
+
+/* Safari fills the gap between selected blocks out to the page edges, except inside flex columns
+   (same fix as specklog.com). So the text containers are flex columns; spacing uses margins, which don't collapse here. */
+body, main, section, article, .card, .entry, figure { display: flex; flex-direction: column; }
+.seeking { align-self: flex-start; }
+.actions, .links { align-self: stretch; }
