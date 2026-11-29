@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRV: a RISC-V CPU in SystemVerilog | Levi Guo</title>
+<meta name="description" content="QRV: a RISC-V CPU in SystemVerilog: A single-cycle RV32I core, checked instruction by instruction against a Python reference model.">
+<script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css?v=7">
+</head>
+<body>
+<main id="top" class="project-page">
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<header class="project-hero">
+  <div class="title-row">
+    <div>
+      <div class="eyebrow">Featured 01 · RISC-V CPU</div>
+      <h1>QRV: a RISC-V CPU in SystemVerilog</h1>
+      <p class="row-meta">Personal project · Nov 2026 – present</p>
+    </div>
+  </div>
+  <ul class="tags"><li>SystemVerilog</li><li>RV32I</li><li>cocotb</li><li>Verilator</li><li>Python</li><li>GitHub Actions</li></ul>
+</header>
+
+<article class="card">
+  <!-- CI badge: updates itself from GitHub Actions -->
+  <a class="ci-badge" href="https://github.com/LeviLives/qrv/actions"><img src="https://github.com/LeviLives/qrv/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
+
+  <p>A single-cycle RV32I core that runs all 37 base instructions. What I care about most is how it's checked: every instruction the core finishes is compared, in lockstep, against a separate Python instruction-set simulator. The two must agree on the PC, the register written and its value, and every store.</p>
+
+  <div class="stats">
+    <div class="stat"><b>37</b><span>RV32I instructions</span></div>
+    <div class="stat"><b>25 × 400</b><span>random programs × instructions per run</span></div>
+    <div class="stat"><b>Every commit</b><span>tests run in CI</span></div>
+    <div class="stat"><b>Caught</b><span>a deliberate bug, at the exact instruction</span></div>
+  </div>
+
+  <div class="two-col">
+    <!-- PLACEHOLDER: datapath diagram. Export the README's datapath diagram as qrv-datapath.png, then replace this div with:
+         <figure><img src="../qrv-datapath.png" alt="QRV single-cycle datapath"><figcaption>...</figcaption></figure> -->
+    <div class="placeholder"><strong>Datapath diagram</strong>PC → instruction memory → decoder → registers → ALU → data memory → write-back<br><code>qrv-datapath.png</code></div>
+    <!-- PLACEHOLDER: test-bench diagram -->
+    <div class="placeholder"><strong>Test-bench diagram</strong>CPU trace port ⇄ cocotb ⇄ Python reference model<br><code>qrv-testbench.png</code></div>
+  </div>
+  <!-- PLACEHOLDER: waveform screenshot from `make WAVES=1` (open in GTKWave or Surfer) -->
+  <div class="placeholder"><strong>Waveform screenshot</strong>A few instructions running, from <code>make WAVES=1</code><br><code>qrv-waves.png</code></div>
+
+  <h4>Status</h4>
+  <ul class="status">
+    <li><span class="pill done">Done</span><span>Single-cycle core, all 37 RV32I instructions, RVFI-style trace port</span></li>
+    <li><span class="pill done">Done</span><span>Lockstep testing against a Python model: directed tests + constrained-random programs, CI on every commit</span></li>
+    <li><span class="pill done">Done</span><span>Mutation check: a broken arithmetic shift was caught at the exact failing instruction</span></li>
+    <li><span class="pill next">Next</span><span>5-stage pipeline: I'm designing the forwarding and hazard units myself</span></li>
+    <li><span class="pill later">Later</span><span>Official <code>riscv-tests</code>, then running it on an FPGA board</span></li>
+  </ul>
+
+  <div class="callout"><strong>How this was built.</strong> I used Claude to get the first version running fast. I'm now rewriting each block myself and designing the pipeline's hazard logic, verified by the same test bench.</div>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/LeviLives/qrv">Repository</a>
+    <!-- PLACEHOLDER: demo video link (a 1-minute screen recording of `make` passing + the waveform) -->
+    <a class="btn" href="#" aria-disabled="true" title="Add your demo link">Demo video (coming soon)</a>
+  </div>
+</article>
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<footer>© <span id="year">2026</span> Levi Guo · Styled after <a href="https://specklog.com">SpeckLog</a></footer>
+</main>
+
+<!-- Floating controls, like specklog.com -->
+<nav class="site-controls" aria-label="Site">
+  <details class="site-pages">
+    <summary class="site-control">Sections</summary>
+    <div class="page-menu">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">All projects</a>
+      <a href="stm32.html">STM32 platform</a>
+      <a href="specklog.html">SpeckLog</a>
+      <a href="cruise-control.html">Cruise Control</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../Levi_Guo_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </details>
+  <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
+</nav>
+<script src="../site.js?v=3"></script>
+</body>
+</html>
