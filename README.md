@@ -1,6 +1,6 @@
 # Levi Guo — Portfolio
 
-Employer-facing engineering portfolio for [levilives.github.io](https://levilives.github.io/).
+Employer-facing engineering portfolio for [leviguo.dev](https://leviguo.dev/).
 
 The site is a lightweight static build using semantic HTML, responsive CSS, and a small amount of JavaScript. It currently highlights Levi's verified STM32 hardware test and control platform, measured validation results, and selected Queen's engineering experience.
 
