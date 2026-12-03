@@ -26,7 +26,7 @@
   if (pages) pages.querySelectorAll('a').forEach(a => a.addEventListener('click', () => pages.removeAttribute('open')));
 
   // Each project has its own page now. Old home-page links like index.html#qrv go to that page.
-  const projectPages = { qrv: 'qrv', stm32: 'stm32', specklog: 'specklog', cruise: 'cruise-control',
+  const projectPages = { qrv: 'qrv', stm32: 'stm32', specklog: 'specklog', cruise: 'repcues', repcues: 'repcues',
     wildfire: 'wildfire', filtration: 'filtration', teams: 'teams' };
   const toProject = () => {
     if (!document.getElementById('projects')) return; // only on the home page
