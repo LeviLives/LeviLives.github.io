@@ -7,7 +7,7 @@
 <meta name="description" content="RepCues: An Apple Watch workout timer with haptic cues, synced with iPhone.">
 <script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="../site.css?v=8">
+<link rel="stylesheet" href="../site.css?v=10">
 </head>
 <body>
 <main id="top" class="project-page">
@@ -16,7 +16,7 @@
 
 <header class="project-hero">
   <div class="title-row">
-    <img class="app-icon edge" src="../img/repcues-icon.png" alt="RepCues app icon">
+    <img class="app-icon edge" src="../img/repcues-icon.png" alt="RepCues app icon" width="256" height="256">
     <div>
       <div class="eyebrow">04 · Apple Watch app</div>
       <h1>RepCues</h1>
@@ -28,12 +28,22 @@
 
 <article class="card">
   <p>A workout timer for Apple Watch and iPhone. The watch counts down every rep and rest with haptic cues, so you never look at your wrist mid-set. Routines are edited on either device and stay in sync.</p>
-  <!-- Simulator screenshots with sample data; each has a light and a dark version that follows the site theme. -->
-  <div class="phone-row">
-    <figure><img class="only-light" src="../img/cruise-workout-light.png?v=2" alt="RepCues workout screen on iPhone" loading="lazy"><img class="only-dark" src="../img/cruise-workout-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: workout</figcaption></figure>
-    <figure><img class="only-light" src="../img/cruise-progress-light.png?v=2" alt="RepCues progress overview with stat tiles" loading="lazy"><img class="only-dark" src="../img/cruise-progress-dark.png?v=2" alt="" loading="lazy"><figcaption>iPhone: progress</figcaption></figure>
-    <figure><img class="only-light watch" src="../img/cruise-watch-light.png?v=2" alt="RepCues timer on Apple Watch" loading="lazy"><img class="only-dark watch" src="../img/cruise-watch-dark.png?v=2" alt="" loading="lazy"><figcaption>Apple Watch: timer</figcaption></figure>
+  <!-- Simulator renders of the Dec 5, 2026 build, sample data only. The workout screen has a light and a dark version that follows the site theme. -->
+  <div class="shots phones">
+    <figure><img class="only-light whole" src="../img/repcues-workout-light.png" alt="RepCues workout screen on iPhone: exercise strip, animated exercise card, timer, set and rep" width="600" height="1300"><img class="only-dark whole" src="../img/repcues-workout-dark.png" alt="RepCues workout screen on iPhone: exercise strip, animated exercise card, timer, set and rep" width="600" height="1300"><figcaption>iPhone: workout</figcaption></figure>
+    <figure><img class="whole" src="../img/repcues-start.png" alt="RepCues start page on iPhone with the routine card and the play button" width="600" height="1300"><figcaption>iPhone: start</figcaption></figure>
+    <figure><img class="watch" src="../img/repcues-watch-set.png" alt="RepCues on Apple Watch: exercise animation, timer, set and rep, and the +15s, Failed, Skip and pause buttons" width="416" height="496" loading="lazy"><figcaption>Apple Watch: setting up a set</figcaption></figure>
+    <figure><img class="whole" src="../img/repcues-controls.png" alt="RepCues controls page: Start, +15s, +1s per rep, Skip, Machine Busy, End and Save, Discard" width="600" height="1300" loading="lazy"><figcaption>iPhone: controls</figcaption></figure>
+    <figure><img class="whole" src="../img/repcues-exercise.png" alt="RepCues exercise page: built-in animation, sets, rep range and weight step" width="600" height="1300" loading="lazy"><figcaption>iPhone: exercise setup</figcaption></figure>
+    <figure><img class="whole" src="../img/repcues-settings.png" alt="RepCues settings: theme, weekly goal, exercise animations and the app icon picker" width="744" height="1300" loading="lazy"><figcaption>iPhone: settings</figcaption></figure>
   </div>
+  <h4>Built-in exercise animations</h4>
+  <div class="shots anims">
+    <figure><img src="../img/repcues-demo-rep-squat.gif" alt="Animated character doing one Smith squat rep" width="178" height="260" loading="lazy"><figcaption>One squat rep</figcaption></figure>
+    <figure><img src="../img/repcues-demo-rep-pullup.gif" alt="Animated character doing one pull-up rep" width="159" height="260" loading="lazy"><figcaption>One pull-up rep</figcaption></figure>
+    <figure><img src="../img/repcues-demo-orbit-row.gif" alt="The cable row pose turning a full circle" width="308" height="260" loading="lazy"><figcaption>Cable row, full turn</figcaption></figure>
+  </div>
+  <p class="muted">Simulator renders with sample data, December 2026.</p>
   <!-- PLACEHOLDER: a short demo video of a real workout on the watch (cruise-demo.mp4) -->
   <div class="placeholder"><strong>Demo video</strong>A real set on the watch, with the haptic cues<br><code>cruise-demo.mp4</code></div>
 </article>
@@ -61,6 +71,6 @@
   </details>
   <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
 </nav>
-<script src="../site.js?v=4"></script>
+<script src="../site.js?v=5"></script>
 </body>
 </html>
