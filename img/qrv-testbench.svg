@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 318" width="916" height="318" role="img">
+<title>How QRV is tested</title>
+<desc>One test program runs on the hardware design in Verilator and on a separate Python model. cocotb compares every finished instruction.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#39362e"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker>
+</defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;fill:#26241f} .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace} .s{fill:#5b574f} .w{fill:none;stroke:#39362e;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="916" height="318" fill="#f1ede5"/>
+<text x="24" y="27" font-size="14" font-weight="700" text-anchor="start">QRV · lockstep test bench</text>
+<rect x="24" y="118" width="150" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="99.0" y="154.0" font-size="15" font-weight="700" text-anchor="middle">Test program</text>
+<text x="99.0" y="173.0" font-size="12" font-weight="500" text-anchor="middle" class="s">RISC-V machine code</text>
+<rect x="300" y="54" width="210" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="405.0" y="90.0" font-size="15" font-weight="700" text-anchor="middle">QRV in Verilator</text>
+<text x="405.0" y="109.0" font-size="12" font-weight="500" text-anchor="middle" class="s">the SystemVerilog design</text>
+<rect x="300" y="182" width="210" height="76" rx="12" fill="#e9e3d8" stroke="#39362e" stroke-width="2.4"/>
+<text x="405.0" y="218.0" font-size="15" font-weight="700" text-anchor="middle">Python model</text>
+<text x="405.0" y="237.0" font-size="12" font-weight="500" text-anchor="middle" class="s">written separately</text>
+<path class="w" d="M174 142 H237 V92 H298" marker-end="url(#a)"/>
+<path class="w" d="M174 170 H237 V220 H298" marker-end="url(#a)"/>
+<text x="237" y="80" font-size="12" font-weight="500" text-anchor="middle" class="s">same program</text>
+<text x="237" y="240" font-size="12" font-weight="500" text-anchor="middle" class="s">same program</text>
+<rect x="690" y="76" width="202" height="160" rx="12" fill="#f1ede5" stroke="#39362e" stroke-width="2.4"/>
+<text x="791" y="108" font-size="15" font-weight="700" text-anchor="middle">cocotb compares</text>
+<text x="791" y="127" font-size="15" font-weight="700" text-anchor="middle">every instruction</text>
+<text x="791" y="156" font-size="12" font-weight="500" text-anchor="middle" class="s">PC and next PC</text>
+<text x="791" y="174" font-size="12" font-weight="500" text-anchor="middle" class="s">register and value written</text>
+<text x="791" y="192" font-size="12" font-weight="500" text-anchor="middle" class="s">store address, bytes, data</text>
+<text x="791" y="218" font-size="12" font-weight="700" text-anchor="middle" style="fill:#8a5a12">first mismatch stops the test</text>
+<path class="w" d="M510 92 H650 V132 H688" marker-end="url(#g)" style="stroke:#2f6b3a"/>
+<path class="w" d="M510 220 H650 V180 H688" marker-end="url(#a)"/>
+<text x="522" y="82" font-size="12" font-weight="500" text-anchor="start" style="fill:#2f6b3a">trace: what the CPU did</text>
+<text x="522" y="240" font-size="12" font-weight="500" text-anchor="start" class="s">what it should have done</text>
+<text x="24" y="292" font-size="12" font-weight="500" text-anchor="start" class="s">Programs: directed tests with hand-computed answers (ALU, loads and stores, branches, jumps),</text>
+<text x="24" y="307" font-size="12" font-weight="500" text-anchor="start" class="s">plus 25 random programs of 400 instructions each. All of it runs on every commit.</text>
+</svg>

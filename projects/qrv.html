@@ -38,15 +38,9 @@
     <div class="stat"><b>Caught</b><span>a deliberate bug, at the exact instruction</span></div>
   </div>
 
-  <div class="two-col">
-    <!-- PLACEHOLDER: datapath diagram. Export the README's datapath diagram as qrv-datapath.png, then replace this div with:
-         <figure><img src="../qrv-datapath.png" alt="QRV single-cycle datapath"><figcaption>...</figcaption></figure> -->
-    <div class="placeholder"><strong>Datapath diagram</strong>PC → instruction memory → decoder → registers → ALU → data memory → write-back<br><code>qrv-datapath.png</code></div>
-    <!-- PLACEHOLDER: test-bench diagram -->
-    <div class="placeholder"><strong>Test-bench diagram</strong>CPU trace port ⇄ cocotb ⇄ Python reference model<br><code>qrv-testbench.png</code></div>
-  </div>
-  <!-- PLACEHOLDER: waveform screenshot from `make WAVES=1` (open in GTKWave or Surfer) -->
-  <div class="placeholder"><strong>Waveform screenshot</strong>A few instructions running, from <code>make WAVES=1</code><br><code>qrv-waves.png</code></div>
+  <figure><a href="../img/qrv-datapath.svg" title="Open the full-size picture" style="display:block"><img src="../img/qrv-datapath.svg" alt="QRV single-cycle datapath: PC, instruction memory, decoder, registers, ALU and data memory, with the next-PC logic, the write-back path and the trace port"></a><figcaption>The datapath. Every instruction goes through all of it in one clock cycle.</figcaption></figure>
+  <figure><a href="../img/qrv-testbench.svg" title="Open the full-size picture" style="display:block"><img src="../img/qrv-testbench.svg" alt="Test bench: one program runs on the design in Verilator and on a separate Python model, and cocotb compares every instruction" loading="lazy"></a><figcaption>How it's checked: the same program runs on the design and on a separate Python model, and every finished instruction is compared.</figcaption></figure>
+  <figure><a href="../img/qrv-waves.svg" title="Open the full-size picture" style="display:block"><img src="../img/qrv-waves.svg" alt="Waveform of six instructions: clock, PC, instruction, ALU inputs and result, and the register written" loading="lazy"></a><figcaption>Six instructions of the ALU test, drawn from the simulator's waveform dump.</figcaption></figure>
 
   <h4>Status</h4>
   <ul class="status">
@@ -61,8 +55,8 @@
 
   <div class="links">
     <a class="btn" href="https://github.com/LeviLives/qrv">Repository</a>
-    <!-- PLACEHOLDER: demo video link (a 1-minute screen recording of `make` passing + the waveform) -->
-    <a class="btn" href="#" aria-disabled="true" title="Add your demo link">Demo video (coming soon)</a>
+    <!-- PLACEHOLDER (hidden until the video exists): demo video link, a 1-minute screen recording of `make` passing + the waveform:
+    <a class="btn" href="DEMO_URL">Demo video</a> -->
   </div>
 </article>
 
