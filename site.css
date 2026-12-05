@@ -102,6 +102,10 @@ th { color: var(--muted); font-weight: 700; }
 figure { margin: 0 0 12px; }
 figure img, figure video { width: 100%; border-radius: 16px; border: 2px solid var(--outline); }
 figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+/* A row of small pictures under a figure's main picture. */
+.mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.mini-row a { display: block; }
+.mini-row img { display: block; border-radius: 10px; }
 .placeholder {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
   min-height: 180px; padding: 16px; border: 2px dashed var(--muted); border-radius: 16px; background: var(--callout);
@@ -182,6 +186,8 @@ a.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .thumb { flex: none; width: 96px; height: 96px; margin: 2px 0 0; border-radius: 16px; }
 img.thumb.photo { object-fit: cover; border: 2px solid var(--outline); }
 img.thumb.app-icon { border-radius: 23%; }
+/* A hairline so a pale icon keeps its shape on a pale card. */
+.app-icon.edge { box-shadow: 0 0 0 1px color-mix(in srgb, var(--outline) 35%, transparent); }
 .thumb.placeholder { min-height: 0; padding: 4px; font-size: 12px; border-radius: 16px; }
 .compact .thumb { width: 72px; height: 72px; }
 .row-text { flex: 1; min-width: 0; }
