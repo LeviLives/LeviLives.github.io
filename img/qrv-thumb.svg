@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img">
+<title>QRV</title>
+<desc>A chip outline labelled QRV RV32I.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#39362e"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker>
+</defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;fill:#26241f} .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace} .s{fill:#5b574f} .w{fill:none;stroke:#39362e;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="192" height="192" fill="#ddd7cb"/>
+<path d="M55.0 22 V40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M55.0 152 V170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 55.0 H40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M152 55.0 H170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M82.3 22 V40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M82.3 152 V170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 82.3 H40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M152 82.3 H170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M109.6 22 V40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M109.6 152 V170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 109.6 H40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M152 109.6 H170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M136.9 22 V40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M136.9 152 V170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 136.9 H40" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<path d="M152 136.9 H170" stroke="#39362e" stroke-width="7" stroke-linecap="round"/>
+<rect x="40" y="40" width="112" height="112" rx="18" fill="#f1ede5" stroke="#39362e" stroke-width="6"/>
+<text x="96" y="98" font-size="30" font-weight="800" text-anchor="middle">QRV</text>
+<text x="96" y="124" font-size="17" font-weight="600" text-anchor="middle" class="s m">RV32I</text>
+</svg>

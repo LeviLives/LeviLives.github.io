@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 414" width="916" height="414" role="img">
+<title>QRV single-cycle datapath</title>
+<desc>Program counter, instruction memory, decoder, register file, ALU and data memory, with the next-PC logic, the write-back path and the trace port.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#39362e"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker>
+</defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;fill:#26241f} .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace} .s{fill:#5b574f} .w{fill:none;stroke:#39362e;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="916" height="414" fill="#f1ede5"/>
+<text x="24" y="27" font-size="14" font-weight="700" text-anchor="start">QRV · single-cycle RV32I datapath</text>
+<rect x="24" y="170" width="56" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="52.0" y="214.0" font-size="15" font-weight="700" text-anchor="middle">PC</text>
+<rect x="126" y="170" width="120" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="186.0" y="197.0" font-size="15" font-weight="700" text-anchor="middle">Instruction</text>
+<text x="186.0" y="215.0" font-size="15" font-weight="700" text-anchor="middle">memory</text>
+<text x="186.0" y="234.0" font-size="12" font-weight="500" text-anchor="middle" class="s">reads at PC</text>
+<rect x="276" y="170" width="120" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="336.0" y="206.0" font-size="15" font-weight="700" text-anchor="middle">Decoder</text>
+<text x="336.0" y="225.0" font-size="12" font-weight="500" text-anchor="middle" class="s">control signals</text>
+<rect x="426" y="170" width="134" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="493.0" y="206.0" font-size="15" font-weight="700" text-anchor="middle">Registers</text>
+<text x="493.0" y="225.0" font-size="12" font-weight="500" text-anchor="middle" class="s">x0 to x31</text>
+<rect x="618" y="170" width="80" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="658.0" y="214.0" font-size="15" font-weight="700" text-anchor="middle">ALU</text>
+<rect x="772" y="170" width="120" height="76" rx="12" fill="#ddd7cb" stroke="#39362e" stroke-width="2.4"/>
+<text x="832.0" y="197.0" font-size="15" font-weight="700" text-anchor="middle">Data</text>
+<text x="832.0" y="215.0" font-size="15" font-weight="700" text-anchor="middle">memory</text>
+<text x="832.0" y="234.0" font-size="12" font-weight="500" text-anchor="middle" class="s">loads and stores</text>
+<path class="w" d="M80 208.0 H124" marker-end="url(#a)"/>
+<path class="w" d="M246 208.0 H274" marker-end="url(#a)"/>
+<path class="w" d="M396 208.0 H424" marker-end="url(#a)"/>
+<circle cx="94" cy="208.0" r="4" fill="#39362e"/>
+<text x="553" y="198" font-size="11" font-weight="500" text-anchor="end" class="s">rs2</text>
+<text x="553" y="228" font-size="11" font-weight="500" text-anchor="end" class="s">rs1</text>
+<path class="w" d="M560 194 H577"/>
+<path d="M578 178 L598 185 L598 203 L578 210 z" fill="#f1ede5" stroke="#39362e" stroke-width="2.4" stroke-linejoin="round"/>
+<path class="w" d="M598 194 H616" marker-end="url(#a)"/>
+<path class="w" d="M560 224 H616" marker-end="url(#a)"/>
+<text x="625" y="198" font-size="11" font-weight="500" text-anchor="start" class="s">B</text>
+<text x="625" y="228" font-size="11" font-weight="500" text-anchor="start" class="s">A</text>
+<path class="w" d="M336 170 V138 H588 V180" marker-end="url(#a)"/>
+<circle cx="440" cy="138" r="4" fill="#39362e"/>
+<text x="514" y="131" font-size="12" font-weight="500" text-anchor="middle" class="s">immediate</text>
+<path class="w" d="M698 208.0 H770" marker-end="url(#a)"/>
+<circle cx="718" cy="208.0" r="4" fill="#39362e"/>
+<text x="747" y="199" font-size="12" font-weight="500" text-anchor="middle" class="s">address</text>
+<rect x="216" y="40" width="400" height="60" rx="12" fill="#e9e3d8" stroke="#39362e" stroke-width="2.4"/>
+<text x="416.0" y="67.5" font-size="14" font-weight="700" text-anchor="middle">Next-PC logic</text>
+<text x="416.0" y="85.5" font-size="12" font-weight="500" text-anchor="middle" class="s">PC + 4  ·  branch or JAL: PC + immediate  ·  JALR: ALU result</text>
+<path class="w" d="M94 208.0 V118 H256 V102" marker-end="url(#a)"/>
+<path class="w" d="M440 138 V102" marker-end="url(#a)"/>
+<path class="w" d="M718 208.0 V70 H618" marker-end="url(#a)"/>
+<path class="w" d="M216 70 H52 V168" marker-end="url(#a)"/>
+<text x="134" y="62" font-size="12" font-weight="500" text-anchor="middle" class="s">next PC</text>
+<text x="726" y="124" font-size="12" font-weight="500" text-anchor="start" class="s">ALU result</text>
+<path class="w" d="M544 246 V268 H802 V248" marker-end="url(#a)"/>
+<text x="632" y="284" font-size="12" font-weight="500" text-anchor="middle" class="s">store data (rs2)</text>
+<path class="w" d="M718 208.0 V262 a6 6 0 0 1 0 12 V322 H700"/>
+<path class="w" d="M858 246 V338 H700"/>
+<path d="M698 310 L676 318 L676 342 L698 350 z" fill="#f1ede5" stroke="#39362e" stroke-width="2.4" stroke-linejoin="round"/>
+<path class="w" d="M676 330 H494 V248" marker-end="url(#a)"/>
+<text x="792" y="354" font-size="12" font-weight="500" text-anchor="middle" class="s">loaded data</text>
+<text x="585" y="322" font-size="12" font-weight="500" text-anchor="middle" class="s">write back to rd</text>
+<rect x="24" y="296" width="436" height="62" rx="12" fill="none" stroke="#2f6b3a" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="40" y="321" font-size="13" font-weight="700" text-anchor="start" style="fill:#2f6b3a">Trace port (RVFI-style), one record per finished instruction</text>
+<text x="40" y="342" font-size="12" font-weight="500" text-anchor="start" class="s">PC · next PC · instruction · register written and value · store</text>
+<text x="24" y="392" font-size="12" font-weight="500" text-anchor="start" class="s">Simplified. ALU input A can also be the PC (AUIPC) or 0 (LUI). Write-back can also be PC + 4 (JAL, JALR).</text>
+<text x="24" y="407" font-size="12" font-weight="500" text-anchor="start" class="s">Register numbers (rs1, rs2, rd) come straight from the instruction bits. A branch is taken when rs1 and rs2 compare as it asks.</text>
+</svg>
