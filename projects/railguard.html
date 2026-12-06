@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailGuard: power sequencing firmware | Levi Guo</title>
+<meta name="description" content="RailGuard: bare-metal C firmware for an STM32 that turns power rails on in order, monitors them and latches faults. Tested on a simulator; not yet run on the board.">
+<script>try{var m=localStorage.getItem('levi-theme');if(m)document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+</head>
+<body>
+<main id="top" class="project-page">
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<header class="project-hero">
+  <div class="title-row">
+    <div>
+      <div class="eyebrow">Featured 03 · Firmware</div>
+      <h1>RailGuard: power sequencing and monitoring firmware</h1>
+      <p class="row-meta">Personal project · Dec 2026 – present · in progress</p>
+    </div>
+  </div>
+  <ul class="tags"><li>STM32F446RE</li><li>Bare-metal C</li><li>State machine</li><li>Python</li><li>Fuzzing</li><li>GitHub Actions</li></ul>
+</header>
+
+<article class="card">
+  <p>Firmware for the small helper chip that looks after a circuit board: it turns the board's power supplies ("rails") on in the right order, watches their voltages and the temperature, runs the fan, and shuts everything off if something goes wrong.</p>
+  <p><strong>Status: tested on a PC, not yet run on the board.</strong> Every result below comes from a simulator. The firmware compiles for the STM32 (about 7 KB) and its image passes static checks. First bring-up on a NUCLEO-F446RE is the next step.</p>
+
+  <h4>What it does</h4>
+  <ul>
+    <li>Powers three rails up in order and down in reverse, with a set delay after each one is good.</li>
+    <li>Six fault types (overvoltage, undervoltage, a rail that never comes up, over-temperature, emergency stop, lost host heartbeat). A fault needs three bad readings in a row, drops every rail in the same 1 ms step, and stays recorded until cleared.</li>
+    <li>A text command interface over the serial port (38 commands) for control and telemetry.</li>
+    <li>Written against the chip's registers directly, with its own start-up code and no vendor driver library.</li>
+  </ul>
+
+  <h4>How it is tested</h4>
+  <p>The logic never touches hardware. It calls 15 functions, and those have two versions: the real chip and a simulated board on a PC. So the same code runs in both places.</p>
+  <ul>
+    <li>Unit tests: 11,779 checks pass.</li>
+    <li>Fuzzing: 200,000 random and malformed command lines with random faults, 0 safety-rule violations.</li>
+    <li>Model-based test: the C sequencer and a separately written Python model agree on all 120,000 steps.</li>
+    <li>Mutation check: four deliberately broken sequencers, all caught.</li>
+    <li>Validation suite: 18 tests written like a bench test plan pass on the simulator; the same file can run against the real board.</li>
+  </ul>
+
+  <h4>How it was built</h4>
+  <p>I'm building this with AI pair programming. The AI wrote most of this first version to a specification we worked out together. I'm learning it piece by piece and doing the hardware bring-up and measurements myself.</p>
+
+  <div class="links">
+    <a class="btn primary" href="https://github.com/LeviLives/railguard">Source on GitHub</a>
+    <a class="btn" href="https://github.com/LeviLives/railguard/blob/main/docs/design.md">Design rules</a>
+  </div>
+</article>
+
+<a class="back-link" href="../index.html#projects">← All projects</a>
+
+<footer>© <span id="year">2026</span> Levi Guo · Styled after <a href="https://specklog.com">SpeckLog</a></footer>
+</main>
+
+<!-- Floating controls, like specklog.com -->
+<nav class="site-controls" aria-label="Site">
+  <details class="site-pages">
+    <summary class="site-control">Sections</summary>
+    <div class="page-menu">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">All projects</a>
+      <a href="qrv.html">RISC-V CPU</a>
+      <a href="specklog.html">SpeckLog</a>
+      <a href="repcues.html">RepCues</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../Levi_Guo_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </details>
+  <button class="site-control theme-control" type="button" aria-pressed="false"><span>Theme</span><span class="theme-value">Light</span></button>
+</nav>
+<script src="../site.js?v=5"></script>
+</body>
+</html>
