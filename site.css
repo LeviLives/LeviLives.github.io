@@ -290,7 +290,8 @@ a.project-link { flex-direction: row; }
   position: sticky; top: 0; z-index: 5; background: var(--bg);
   margin: 30px calc(-1 * var(--gutter)) 4px; padding: 10px calc(var(--gutter) + 4px) 8px;
 }
-.sec > h2[id] { scroll-margin-top: 0; }
+/* The jump target is the section, not its pinned title: a pinned title sits at the bottom of a section you have scrolled past. */
+.sec[id] { scroll-margin-top: 0; }
 
 @media (max-width: 700px) {
   .shots { --shot-h: 165px; gap: 10px; }
